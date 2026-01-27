@@ -9,10 +9,10 @@ sample repo is a fast way to see working examples and copy a template.
 git clone https://github.com/aicage/aicage-custom-samples.git ~/.aicage-custom
 ```
 
-Then run any agent:
+Then run any agent (replace `<agent>` with your agent):
 
 ```bash
-aicage codex
+aicage <agent>
 ```
 
 These are only samples. Use them to learn the structure, then replace or edit them with your own

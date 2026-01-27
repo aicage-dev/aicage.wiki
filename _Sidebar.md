@@ -1,5 +1,6 @@
 - [Home](Home)
 - [How it works](How-It-Works)
+- [CLI options](CLI-Options)
 - [Docker run pass-through args](Docker-Args)
 - [Images and layers](Images)
 - [Customization](Customization)

@@ -11,8 +11,8 @@ The base image is the OS + shared dev tooling. It is the foundation for all agen
 An agent image is a base image plus a specific coding agent. This is what you run with
 `aicage <agent>`.
 
-Some built-in agents are marked `build_local: true` because their licenses do not allow
-redistributing prebuilt images. Those images are built locally on your machine when needed.
+Some built-in agents cannot be redistributed due to licensing. For those agents, `aicage` builds
+the image locally on your machine when needed.
 
 ## 3) Extensions (optional)
 

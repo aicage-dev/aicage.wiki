@@ -16,28 +16,28 @@ aicage [aicage options] <docker-args> -- <agent> [<agent-args>]
 
 ## Examples
 
-Set an environment variable inside the container:
+Set an environment variable inside the container (replace `<agent>` with your agent):
 
 ```bash
-aicage -e FOO=bar -- codex
+aicage -e FOO=bar -- <agent>
 ```
 
 Publish a port:
 
 ```bash
-aicage -p 3000:3000 -- codex
+aicage -p 3000:3000 -- <agent>
 ```
 
 Attach to a network:
 
 ```bash
-aicage --network my-net -- codex
+aicage --network my-net -- <agent>
 ```
 
 Mount an extra directory (in addition to your project mount):
 
 ```bash
-aicage -v ~/.cache:/home/aicage/.cache -- codex
+aicage -v ~/.cache:/home/aicage/.cache -- <agent>
 ```
 
 ## Persistence

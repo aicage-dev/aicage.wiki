@@ -5,13 +5,18 @@ Run AI coding agents in Docker with a clean separation between your host and the
 ## Start here
 
 - [How it works](How-It-Works)
-- [Images and layers](Images)
-- [Update behavior](Updates)
-- [Customization entry point](Customization)
+- [CLI options](CLI-Options)
 - [Docker run pass-through args](Docker-Args)
+- [Images and layers](Images)
+- [Customization entry point](Customization)
+- [Update behavior](Updates)
 - [How to debug](How-To-Debug)
 
 ## Quick usage
+
+- Prerequisites:
+  - Docker
+  - Python 3.10+ and `pipx`
 
 ```bash
 pipx install aicage

@@ -36,6 +36,11 @@ base_distro_exclude:
   - debian
 ```
 
+Notes:
+
+- `base_exclude` removes specific base ids from the selection list for this agent.
+- `base_distro_exclude` removes bases by distro name (from the base metadata).
+
 ## install.sh
 
 Runs during the Docker build of the local image. Keep it deterministic and non-interactive.
