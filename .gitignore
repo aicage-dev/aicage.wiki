@@ -1,0 +1,9 @@
+/.idea
+/.venv*/
+__pycache__/
+/artifacts
+dist/
+/node_modules/
+
+# For local pipeline tests with `act`
+.secrets
