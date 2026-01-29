@@ -6,7 +6,7 @@ sample repo is a fast way to see working examples and copy a template.
 ## Quick start
 
 ```bash
-git clone https://github.com/aicage/aicage-custom-samples.git ~/.aicage-custom
+git clone https://github.com/aicage/aicage-custom-samples.git $HOME/.aicage-custom
 ```
 
 Then run any agent (replace `<agent>` with your agent):
