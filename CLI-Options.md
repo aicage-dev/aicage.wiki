@@ -4,8 +4,8 @@
 
 - `--dry-run`: print the composed `docker run` command without executing it.
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
-- `--share <path>`: mount a host path into the container at the same path. Repeatable; append `:ro` for
-  read-only. Missing paths are created (file if a suffix is present, otherwise a directory).
+- `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only. Missing paths are
+  created (file if a suffix is present, otherwise a directory).
 - `--config print`: print the project config path and its contents.
 
 ## Info

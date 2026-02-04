@@ -7,7 +7,7 @@ needs. This keeps the host boundary tight while preserving a normal developer wo
 
 Typical mounts:
 
-- Your project directory (same path inside the container).
+- Your project directory.
 - Agent config files or directories (for example `~/.claude`, `~/.config/github-copilot`, etc.).
 - Optional mounts:
   - Git support mounts (git config, GnuPG and SSH keys for signing commits).
