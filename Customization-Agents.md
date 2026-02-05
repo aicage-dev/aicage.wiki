@@ -21,8 +21,6 @@ The directory name is the agent id used on the CLI, for example: `aicage <AGENT>
 Required keys:
 
 ```yaml
-agent_path:
-  - ~/.forge
 agent_full_name: Forge Code
 agent_homepage: https://forgecode.dev/
 ```
@@ -30,6 +28,11 @@ agent_homepage: https://forgecode.dev/
 Optional keys:
 
 ```yaml
+agent_path:
+  directories:
+    - ~/.forge
+  files:
+    - ~/sample.txt
 base_exclude:
   - alpine
 base_distro_exclude:
@@ -38,6 +41,8 @@ base_distro_exclude:
 
 Notes:
 
+- `agent_path.directories` lists directory paths to mount.
+- `agent_path.files` lists file paths to mount.
 - `base_exclude` removes specific base ids from the selection list for this agent.
 - `base_distro_exclude` removes bases by distro name (from the base metadata).
 
