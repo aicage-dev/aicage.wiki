@@ -8,6 +8,8 @@
 - Prebuilt agent images are rebuilt in CI when the agent version or base image changes.
 - Images that must be built locally are rebuilt when the agent version or base image changes.
 - Custom agents and extensions are rebuilt locally when their inputs change.
+- `aicage` cleans up superseded image digests and source tags after pulls, runs, and local rebuilds to reduce local
+  image ballast.
 
 ## Update triggers matrix
 
