@@ -5,7 +5,7 @@
 - `--dry-run`: print the composed `docker run` command without executing it.
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
-- `--config print`: print the project config path and its contents.
+- `--config info`: print the project config path and its contents.
 
 ## Info
 
@@ -35,5 +35,5 @@ aicage --share /data:ro <agent>
 Show the project config path and contents:
 
 ```bash
-aicage --config print
+aicage --config info
 ```
