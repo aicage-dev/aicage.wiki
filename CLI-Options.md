@@ -6,6 +6,12 @@
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
 - `--config info`: print the project config path and its contents.
+- `--config remove [<agent>]`: remove the whole project config file, or only one agent entry.
+
+## Proxy env forwarding
+
+When set on the host, `aicage` forwards these proxy env vars to local image builds and runtime:
+`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
 
 ## Info
 
@@ -36,4 +42,10 @@ Show the project config path and contents:
 
 ```bash
 aicage --config info
+```
+
+Remove only the `codex` entry from the project config:
+
+```bash
+aicage --config remove codex
 ```

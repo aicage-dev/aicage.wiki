@@ -12,6 +12,11 @@ Run AI coding agents in Docker with a clean separation between your host and the
 - [Update behavior](Updates)
 - [How to debug](How-To-Debug)
 
+## Network and proxy note
+
+When your environment uses proxies, `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`
+into local image builds and container runtime automatically.
+
 ## Quick usage
 
 - Prerequisites:

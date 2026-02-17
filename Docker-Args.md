@@ -14,6 +14,11 @@ aicage [aicage options] <docker-args> -- <agent> [<agent-args>]
 
 `aicage` does not validate these args; they are forwarded verbatim to `docker run`.
 
+## Proxy env vars
+
+`aicage` automatically forwards these host proxy env vars to local image builds and runtime when they are set:
+`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
+
 ## Examples
 
 Set an environment variable inside the container (replace `<agent>` with your agent):
@@ -47,4 +52,4 @@ accept, they are stored in the project config and reused on future runs, so you 
 them once.
 
 To change or remove persisted args, pass new ones and accept the prompt, or edit the project config
-file directly (`aicage --config print`).
+file directly (`aicage --config info`).
