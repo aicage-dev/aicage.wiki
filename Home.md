@@ -15,20 +15,20 @@ Run AI coding agents in Docker with a clean separation between your host and the
 - [Update behavior](Updates)
 - [How to debug](How-To-Debug)
 
-## Network and proxy note
-
-When your environment uses proxies, `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`
-into local image builds and container runtime automatically.
-
 ## First-time quick start
 
 - Prerequisites:
   - Docker
   - Python 3.10+ and `pipx`
+- Install:
 
 ```bash
 pipx install aicage
+```
 
+- Navigate to your project directory and run:
+
+```bash
 cd /path/to/project
 aicage --yes <agent>
 ```
@@ -57,9 +57,25 @@ You can also add your own custom agents. See [Customization](Customization).
 
 If you want full interactive setup instead of defaults:
 
-1. Show project config path and contents: `aicage --config info`
-2. Remove config if needed: `aicage --config remove` or `aicage --config remove <agent>`
-3. Run again without `--yes`: `aicage <agent>`
+1. Show project config path and contents:
+
+   ```bash
+   aicage --config info
+   ```
+
+2. Remove config if needed:
+
+   ```bash
+   aicage --config remove
+   aicage --config remove <agent>
+   ```
+
+3. Run again without `--yes`:
+
+   ```bash
+   aicage <agent>
+   ```
+
 4. Screenshot placeholder: full setup prompt flow
 
 ## Common scenarios

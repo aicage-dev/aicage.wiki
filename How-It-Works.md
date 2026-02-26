@@ -26,7 +26,8 @@ example `/mnt/c/...`).
 
 - On first run, `aicage` asks for a base image and stores the choice per project.
 - Your per-project config lives at `~/.aicage/projects/<sha256>.yaml`.
-- `aicage --config print` shows the active project config and its location.
+- `aicage --config info` shows the active project config and its location.
 
 Once a project is configured for an agent, `aicage` will keep using that saved config. To
-reconfigure, delete the project config file and run `aicage` again.
+reconfigure, run `aicage --config remove` and run `aicage` again. To reset only one agent entry,
+use `aicage --config remove <agent>`.

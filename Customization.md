@@ -22,8 +22,9 @@ selection.
 After adding or changing custom definitions, restart `aicage`.
 
 If your project is already configured for an agent, `aicage` will keep using the saved config. To
-reconfigure (and see new bases/agents/extensions), delete the project config file and run `aicage`
-again. Use `aicage --config print` to locate the file.
+reconfigure (and see new bases/agents/extensions), run `aicage --config remove` and start `aicage`
+again. To reset only one agent entry, use `aicage --config remove <agent>`. Use
+`aicage --config info` to inspect the current config.
 
 ## Choose a path
 
