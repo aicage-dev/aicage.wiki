@@ -39,6 +39,12 @@ Attach to a network:
 aicage --network my-net -- <agent>
 ```
 
+Use host network mode (when supported by your Docker environment, see also [Host networking](Host-Networking):
+
+```bash
+aicage --network host -- <agent>
+```
+
 Mount an extra directory (in addition to your project mount):
 
 ```bash

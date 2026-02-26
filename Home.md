@@ -8,6 +8,9 @@ Run AI coding agents in Docker with a clean separation between your host and the
 - [CLI options](CLI-Options)
 - [Docker run pass-through args](Docker-Args)
 - [Images and layers](Images)
+- [Base image tooling](Base-Image-Tooling)
+- [Known hiccups](Known-Hiccups)
+- [Host networking](Host-Networking)
 - [Customization entry point](Customization)
 - [Update behavior](Updates)
 - [How to debug](How-To-Debug)
@@ -17,7 +20,7 @@ Run AI coding agents in Docker with a clean separation between your host and the
 When your environment uses proxies, `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`
 into local image builds and container runtime automatically.
 
-## Quick usage
+## First-time quick start
 
 - Prerequisites:
   - Docker
@@ -27,25 +30,62 @@ into local image builds and container runtime automatically.
 pipx install aicage
 
 cd /path/to/project
+aicage --yes <agent>
 ```
 
-Use one of these commands:
+`--yes` accepts suggested defaults and skips setup prompts. This is the fastest first run.
+
+Built-in agent examples:
 
 ```bash
-aicage claude
-aicage codex
-aicage copilot
-aicage crush
-aicage droid
-aicage gemini
-aicage goose
-aicage opencode
-aicage qwen
+aicage --yes claude
+aicage --yes codex
+aicage --yes copilot
+aicage --yes crush
+aicage --yes droid
+aicage --yes gemini
+aicage --yes goose
+aicage --yes opencode
+aicage --yes qwen
 ```
 
 `aicage` mounts your project and your agent config into a container that already has a full dev toolchain and the agent.
 
 You can also add your own custom agents. See [Customization](Customization).
+
+## Full setup (optional)
+
+If you want full interactive setup instead of defaults:
+
+1. Show project config path and contents: `aicage --config info`
+2. Remove config if needed: `aicage --config remove` or `aicage --config remove <agent>`
+3. Run again without `--yes`: `aicage <agent>`
+4. Screenshot placeholder: full setup prompt flow
+
+## Common scenarios
+
+- Pass arguments to the agent:
+  - `aicage <agent> resume <session-id>`
+- Share additional host folders:
+  - `aicage --share ~/.m2 <agent>`
+  - `aicage --share /path/to/data:ro <agent>`
+- Let the agent use Docker:
+  - `aicage --docker <agent>`
+- Set environment variables:
+  - `aicage -e FOO=bar -- <agent>`
+- Use proxies:
+  - `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
+  - See [CLI options](CLI-Options).
+- Use host networking or custom networks:
+  - See [Host networking](Host-Networking).
+- On Windows with a Linux container/WSL workspace:
+  - set `git config --global core.autocrlf true` on the Windows host to avoid line-ending diffs.
+- Run into first-use setup issues:
+  - See [Known hiccups](Known-Hiccups).
+- Add custom tools/agents/base images:
+  - [Extensions](Customization-Extensions)
+  - [Custom agents](Customization-Agents)
+  - [Custom base images](Customization-Base-Images)
 
 ## Built-in agents
 

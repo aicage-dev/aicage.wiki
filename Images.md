@@ -6,6 +6,8 @@
 
 The base image is the OS + shared dev tooling. It is the foundation for all agents.
 
+For a detailed list of installed tooling, see [Base image tooling](Base-Image-Tooling).
+
 ## 2) Agent image
 
 An agent image is a base image plus a specific coding agent. This is what you run with
