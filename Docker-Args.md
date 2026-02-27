@@ -48,7 +48,18 @@ aicage --network host -- <agent>
 Mount an extra directory (in addition to your project mount):
 
 ```bash
-aicage -v ~/.cache:/home/aicage/.cache -- <agent>
+aicage --share ~/.cache <agent>
+```
+
+Prefer `--share` over raw Docker mount args (`-v`/`--mount`) for host path sharing. `--share` is
+more convenient and lets `aicage` apply its host/container path handling consistently.
+
+Use raw Docker mount args only when you need mount options that `--share` does not support.
+
+Raw Docker mount example:
+
+```bash
+aicage -v pgdata:/var/lib/postgresql/data -- <agent>
 ```
 
 ## Persistence
