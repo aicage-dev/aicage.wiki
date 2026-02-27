@@ -1,3 +1,4 @@
+<!-- pyml disable-next-line md041,md032 -->
 - [Home](Home)
 - [How it works](How-It-Works)
 - [CLI options](CLI-Options)

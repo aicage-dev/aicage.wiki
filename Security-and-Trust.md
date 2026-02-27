@@ -15,6 +15,7 @@ This page explains four things:
 
 `aicage` still needs normal network access for package and image operations.
 
+<!-- pyml disable md013 -->
 | Why                                  | Who connects                                     | Typical target                                                       |
 |--------------------------------------|--------------------------------------------------|----------------------------------------------------------------------|
 | Version check                        | `aicage` host process                            | `https://pypi.org/pypi/aicage/json`                                  |
@@ -25,6 +26,7 @@ This page explains four things:
 | Build local images (if needed)       | Docker build steps                               | Package/tool endpoints used by build scripts                         |
 | Check agent version for local builds | `aicage` host process or version-check container | Endpoints used by agent `version.sh` (often registries or HTTP APIs) |
 | Agent runtime calls                  | Agent in container                               | Endpoints used by that agent/provider                                |
+<!-- pyml enable md013 -->
 
 Agents run with their own network behavior and can use mounted credentials.
 For built-in agents that are built locally and for custom local agents, `aicage` runs the agent `version.sh` check.
@@ -62,4 +64,12 @@ Non-redistributable agent images are also smoke-tested in CI before release.
 - integration tests for real Docker runs for most use cases
 - dedicated proxy integration scenarios
 
-Recent full run: 96% total coverage.
+Recent coverage runs:
+
+- unit-test coverage (`pytest --cov=src --cov-report=term-missing`): 96%
+- integration/E2E coverage: 53%
+  command:
+  `AICAGE_RUN_INTEGRATION=1 AICAGE_RUN_PROXY_INTEGRATION=1 \
+  pytest -m integration --cov=src --cov-report=term-missing`
+
+These percentages are from separate runs and are not additive.

@@ -5,6 +5,7 @@ This page summarizes what is included.
 
 ## Tool groups
 
+<!-- pyml disable md013 -->
 | Group                   | Included tooling                                                                                                                                                                                         |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Core shell/dev tools    | bash, bash-completion, bats, ca-certificates, curl, dns/network tools, file, git, gnupg, jq, less, nano, netcat, openssh-client, p7zip, patch, ripgrep, rsync, tar, time, tini, tree, unzip, xz, yq, zip |
@@ -17,6 +18,7 @@ This page summarizes what is included.
 | Go                      | golang/go                                                                                                                                                                                                |
 | Rust ecosystem          | rustup with minimal profile, rustc/cargo, rustfmt, clippy                                                                                                                                                |
 | Docker client tooling   | Docker CLI, Compose plugin, Buildx plugin                                                                                                                                                                |
+<!-- pyml enable md013 -->
 
 ## Version policy
 

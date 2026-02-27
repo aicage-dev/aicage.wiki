@@ -54,7 +54,7 @@ aicage --yes qwen
 
 You can also add your own custom agents. See [Customization](Customization).
 
-### Example output of first run with agent codex:
+### Example output of first run with agent codex
 
 [![Example output of first run with agent codex](screenshots/01-quickstart-with-yes-thumb.png)](screenshots/01-quickstart-with-yes.png)
 
