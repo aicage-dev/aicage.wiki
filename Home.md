@@ -55,7 +55,7 @@ You can also add your own custom agents. See [Customization](Customization).
 
 ### Example output of first run with agent codex:
 
-![Example output of first run with agent codex](screenshots/01-quickstart-with-yes.png)
+[![Example output of first run with agent codex](screenshots/01-quickstart-with-yes-thumb.png)](screenshots/01-quickstart-with-yes.png)
 
 ## Full setup (optional)
 
@@ -82,7 +82,7 @@ If you want full interactive setup instead of defaults:
 
 ### Example output of full setup
 
-![Example output of full setup](screenshots/02-full-config-start.png)
+[![Example output of full setup](screenshots/02-full-config-start-thumb.png)](screenshots/02-full-config-start.png)
 
 ## Common scenarios
 
