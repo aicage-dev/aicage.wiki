@@ -1,6 +1,14 @@
 # How to debug
 
-Two common ways to get a shell inside the image:
+First step: print the generated Docker command.
+
+```bash
+aicage --dry-run <agent>
+```
+
+This helps confirm mounts, env vars, and Docker args before running.
+
+If you need to inspect the container directly, use one of these shell options:
 
 ## 1) Override the entrypoint
 
