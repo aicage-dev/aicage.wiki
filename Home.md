@@ -8,6 +8,7 @@ Run AI coding agents in Docker with a clean separation between your host and the
 - [CLI options](CLI-Options)
 - [Docker run pass-through args](Docker-Args)
 - [Images and layers](Images)
+- [Security and trust](Security-and-Trust)
 - [Base image tooling](Base-Image-Tooling)
 - [Known hiccups](Known-Hiccups)
 - [Host networking](Host-Networking)

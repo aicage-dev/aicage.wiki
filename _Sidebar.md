@@ -4,6 +4,7 @@
 - [Docker run pass-through args](Docker-Args)
 - [Host networking](Host-Networking)
 - [Images and layers](Images)
+- [Security and trust](Security-and-Trust)
 - [Base image tooling](Base-Image-Tooling)
 - [Known hiccups](Known-Hiccups)
 - [Customization](Customization)
