@@ -40,7 +40,7 @@ export PROMPT_USERHOST='\u@my-fedora'
 echo "PROMPT_USERHOST='\u@my-fedora'" >> ~/.bashrc
 
 # setup project folder (use random small repo so ssh is used later)
-git clone git@github.com:aicage/github-actions.git ~/development/my-project
+git clone git@github.com:aicage/aicage-image-util.git ~/development/my-project
 
 # exit demo user session
 exit
