@@ -6,7 +6,8 @@
 - `-y`, `--yes`: apply default answers for all prompts and suppress prompt output.
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
-- `--config info`: print the project config path and its contents.
+- Extensions can also define extra shares (host mounts).
+- `--config`: print the project config path and its contents.
 - `--config remove [<agent>]`: remove the whole project config file, or only one agent entry.
 
 ## Proxy env forwarding
@@ -48,7 +49,7 @@ aicage --share /data:ro <agent>
 Show the project config path and contents:
 
 ```bash
-aicage --config info
+aicage --config
 ```
 
 Remove only the `codex` entry from the project config:

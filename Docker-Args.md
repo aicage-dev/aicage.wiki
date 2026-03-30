@@ -54,6 +54,8 @@ aicage --share ~/.cache <agent>
 Prefer `--share` over raw Docker mount args (`-v`/`--mount`) for host path sharing. `--share` is
 more convenient and lets `aicage` apply its host/container path handling consistently.
 
+Extensions can also define extra shares (host mounts).
+
 Use raw Docker mount args only when you need mount options that `--share` does not support.
 
 Raw Docker mount example:
@@ -69,4 +71,4 @@ accept, they are stored in the project config and reused on future runs, so you 
 them once.
 
 To change or remove persisted args, pass new ones and accept the prompt, or edit the project config
-file directly (`aicage --config info`).
+file directly (`aicage --config`).

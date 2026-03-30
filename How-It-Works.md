@@ -11,6 +11,7 @@ Typical mounts:
 - Agent config files or directories (for example `~/.claude`, `~/.config/github-copilot`, etc.).
 - Optional mounts:
   - Git support mounts (git config, GnuPG and SSH keys for signing commits).
+  - Extension-defined shares (host mounts).
   - Docker socket (only when you pass `--docker`).
 
 The agent starts in your project directory. On Windows, the path is the WSL-style path (for
@@ -26,7 +27,7 @@ example `/mnt/c/...`).
 
 - On first run, `aicage` asks for a base image and stores the choice per project.
 - Your per-project config lives at `~/.aicage/projects/<sha256>.yaml`.
-- `aicage --config info` shows the active project config and its location.
+- `aicage --config` shows the active project config and its location.
 
 Once a project is configured for an agent, `aicage` will keep using that saved config. To
 reconfigure, run `aicage --config remove` and run `aicage` again. To reset only one agent entry,

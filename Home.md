@@ -65,7 +65,7 @@ If you want full interactive setup instead of defaults:
 1. Show project config path and contents:
 
    ```bash
-   aicage --config info
+   aicage --config
    ```
 
 2. Remove config if needed:
@@ -92,6 +92,7 @@ If you want full interactive setup instead of defaults:
 - Share additional host folders:
   - `aicage --share ~/.m2 <agent>`
   - `aicage --share /path/to/data:ro <agent>`
+  - Extensions can also define extra shares (host mounts).
 - Let the agent use Docker:
   - `aicage --docker <agent>`
 - Set environment variables:

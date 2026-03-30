@@ -9,10 +9,12 @@ Extensions add extra tools on top of an existing agent image. They are defined l
 ~/.aicage-custom/extensions/<EXTENSION>/
 ├─ extension.yml (or extension.yaml)
 ├─ Dockerfile        # optional
-└─ scripts/
+└─ scripts/          # optional
    ├─ 01-setup.sh
    └─ 02-install.sh
 ```
+
+Define at least one of `scripts/` or `shares`.
 
 Only scripts in `scripts/` are executed, in alphabetical order.
 
@@ -21,7 +23,13 @@ Only scripts in `scripts/` are executed, in alphabetical order.
 ```yaml
 name: "Display name"
 description: "Short description of what the extension adds."
+shares: # optional
+  - ~/.config/my-tool
+  - ~/.cache/my-tool:ro
 ```
+
+`shares` can be used to define host mounts. Each entry uses the same syntax as `--share`: `HOST`
+or `HOST:ro`.
 
 ## Scripts
 
