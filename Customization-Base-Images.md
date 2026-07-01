@@ -19,7 +19,15 @@ If a custom base name matches a built-in base name, the custom base overrides it
 from_image: debian:bookworm
 base_image_distro: Debian
 base_image_description: "Debian base image"
+architectures:
+  - amd64
+  - arm64
 ```
+
+`architectures` is required. Use `amd64` and/or `arm64`.
+
+Only bases matching the current host architecture are offered. For example, an
+`amd64`-only base is not shown on `arm64` hosts.
 
 ## Dockerfile
 
