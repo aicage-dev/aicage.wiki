@@ -19,8 +19,8 @@ The entrypoint reacts to these environment variables:
 | `AICAGE_UID` | Runtime user id inside the container. |
 | `AICAGE_GID` | Runtime group id inside the container. |
 | `AICAGE_HOST_USER` | Runtime user name inside the container. |
-| `AICAGE_HOME` | Active home directory inside the container. |
-| `AICAGE_MOUNT_HOME` | Host-home mount anchor when mounted paths do not live under the active `HOME`. Usually only needed for non-Linux host setups. |
+| `AICAGE_HOME` | Runtime home directory inside the container. |
+| `AICAGE_MOUNT_HOME` | Host-home mount anchor when mounted home content lives somewhere other than the active `HOME`. Mainly relevant for Windows and root-compatible setups. |
 | `AICAGE_WORKSPACE` | Working directory the container starts in. |
 | `AICAGE_ENTRYPOINT_CMD` | Final command the entrypoint executes. |
 | `TZ` | Optional timezone to apply inside the container. |
@@ -45,10 +45,23 @@ The entrypoint then:
 If `AICAGE_UID=0` and `AICAGE_GID=0`, the entrypoint stays on container root
 instead of switching to a generated user.
 
-This is mainly relevant for special host/platform setups. In that case:
+This is the behavior used for root-compatible setups such as:
 
-- `AICAGE_HOME` is usually `/root`
-- `AICAGE_MOUNT_HOME` may point at a different mounted host-home path
+- Windows / non-Linux host compatibility
+- rootless Docker on Linux
+
+In that case:
+
+- `AICAGE_HOST_USER` is `root`
+- `AICAGE_HOME` is `/root`
+- `AICAGE_MOUNT_HOME` may point at a different mounted host-home path when
+  mounted host-home content should still be visible under `/root`
+
+What does not happen in that mode:
+
+- no dynamic runtime user creation
+- no host username matching
+- no host-home remapping to become root's active `HOME`
 
 ## What users usually need to know
 
@@ -60,12 +73,28 @@ This is mainly relevant for special host/platform setups. In that case:
 
 ## Manual `docker run` example
 
+Typical Linux non-root example:
+
 ```bash
 docker run --rm -it \
   -e AICAGE_UID="$(id -u)" \
   -e AICAGE_GID="$(id -g)" \
   -e AICAGE_HOST_USER="$USER" \
   -e AICAGE_HOME="$HOME" \
+  -e AICAGE_WORKSPACE="$PWD" \
+  --mount "type=bind,src=$PWD,dst=$PWD" \
+  ghcr.io/aicage/aicage:codex-ubuntu
+```
+
+Typical root-compatible example:
+
+```bash
+docker run --rm -it \
+  -e AICAGE_UID=0 \
+  -e AICAGE_GID=0 \
+  -e AICAGE_HOST_USER=root \
+  -e AICAGE_HOME=/root \
+  -e AICAGE_MOUNT_HOME=/some/other/home \
   -e AICAGE_WORKSPACE="$PWD" \
   --mount "type=bind,src=$PWD,dst=$PWD" \
   ghcr.io/aicage/aicage:codex-ubuntu

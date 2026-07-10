@@ -44,6 +44,13 @@ Checks include:
 
 Runtime note: local runtime enforces signature checks. It does not run full SLSA verification locally.
 
+### Docker rootless mode
+
+- `aicage` supports hosts that use a [rootless Docker](https://docs.docker.com/engine/security/rootless/) daemon. 
+- This can reduce the risk of full host-root compromise compared with a rootful Docker daemon, including when using
+  `aicage --docker`.
+- It does not meaningfully protect files or other data already accessible to your host user.
+
 ## CI trust checks before release
 
 Image release pipelines run these checks before publishing:

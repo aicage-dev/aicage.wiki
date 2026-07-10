@@ -21,7 +21,10 @@ example `/mnt/c/...`).
 
 - A Linux base image with a full dev toolchain.
 - The chosen agent installed on top of that base.
-- A startup entrypoint that creates a user matching your host UID/GID and switches into it.
+- A startup entrypoint that:
+  - on normal Linux runs, creates a user matching your host UID/GID and switches into it
+  - on root-compatible setups such as Windows compatibility or rootless Docker, stays on
+    container root and uses `/root`
 
 ## Config flow
 
