@@ -1,6 +1,7 @@
 <!-- pyml disable-next-line md041,md032 -->
 - [Home](Home)
 - [How it works](How-It-Works)
+- [Entrypoint contract](Entrypoint-Contract)
 - [CLI options](CLI-Options)
 - [Docker run pass-through args](Docker-Args)
 - [Images and layers](Images)
