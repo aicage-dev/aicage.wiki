@@ -66,9 +66,12 @@ aicage -v pgdata:/var/lib/postgresql/data -- <agent>
 
 ## Persistence
 
-When you pass docker args, `aicage` asks whether to persist them for this project and agent. If you
-accept, they are stored in the project config and reused on future runs, so you only need to set
-them once.
+When you pass docker args, `aicage` uses them for the current run.
 
-To change or remove persisted args, pass new ones and accept the prompt, or edit the project config
-file directly (`aicage --config`).
+- In the default Textual UI, they appear in the `Docker Args` section and are saved if you accept
+  the overview.
+- With `--menu simple`, `aicage` asks whether to persist them for this project and agent.
+- With `--menu none`, defaults are accepted automatically, so passed docker args are persisted.
+
+To change or remove persisted args later, run `aicage <agent>` and edit `Docker Args` in the UI, or
+reset the saved config with `aicage --config remove [<agent>]`.

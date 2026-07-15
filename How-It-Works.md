@@ -28,10 +28,13 @@ example `/mnt/c/...`).
 
 ## Config flow
 
-- On first run, `aicage` asks for a base image and stores the choice per project.
+- On first run, `aicage <agent>` opens the default Textual configuration UI.
+- The UI lets you review and change the saved config for that agent in the current project before
+  starting.
 - Your per-project config lives at `~/.aicage/projects/<sha256>.yaml`.
 - `aicage --config` shows the active project config and its location.
+- `aicage --menu simple` keeps the classic line-based prompt flow available.
+- `aicage --menu none` skips menus and uses defaults.
 
-Once a project is configured for an agent, `aicage` will keep using that saved config. To
-reconfigure, run `aicage --config remove` and run `aicage` again. To reset only one agent entry,
-use `aicage --config remove <agent>`.
+Use `aicage --config remove` only when you want to reset saved config entirely. To reset only one
+agent entry, use `aicage --config remove <agent>`.

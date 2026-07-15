@@ -54,7 +54,7 @@ sudo userdel -r demo
 
 ## Screenshots
 
-### First use screenshot with --yes
+### First use screenshot with `--menu none`
 
 > Optional: Prune Docker or remove images to screenshot image pulling
 
@@ -70,7 +70,7 @@ then as demo user run:
 cd development/my-project/
 
 # start agent codex in aicage
-aicage --yes codex
+aicage --menu none codex
 
 # exit demo user session
 exit

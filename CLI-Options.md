@@ -3,7 +3,8 @@
 ## Core options
 
 - `--dry-run`: print the composed `docker run` command without executing it.
-- `-y`, `--yes`: apply default answers for all prompts and suppress prompt output.
+- `--menu textual|simple|none`: use the Textual configuration UI, the classic line-based prompt
+  menu, or no menu.
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
 - Extensions can also define extra shares (host mounts).
@@ -28,10 +29,22 @@ Print the docker command without running it (replace `<agent>` with your agent):
 aicage --dry-run <agent>
 ```
 
-Run non-interactively and accept defaults for all prompts:
+Use the default Textual configuration UI:
 
 ```bash
-aicage --yes <agent>
+aicage <agent>
+```
+
+Use the classic line-based prompt menu:
+
+```bash
+aicage --menu simple <agent>
+```
+
+Run without menus and accept defaults:
+
+```bash
+aicage --menu none <agent>
 ```
 
 Mount the Docker socket for Docker-in-Docker:

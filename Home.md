@@ -31,41 +31,53 @@ pipx install aicage
 
 ```bash
 cd /path/to/project
-aicage --yes <agent>
+aicage <agent>
 ```
 
-`--yes` accepts suggested defaults and skips setup prompts. This is the fastest first run.
+This opens the default Textual configuration UI where you can review and adjust the setup before
+starting.
 
 Built-in agent examples:
 
 ```bash
-aicage --yes claude
-aicage --yes codex
-aicage --yes copilot
-aicage --yes crush
-aicage --yes droid
-aicage --yes gemini
-aicage --yes goose
-aicage --yes opencode
-aicage --yes qwen
+aicage claude
+aicage codex
+aicage copilot
+aicage crush
+aicage droid
+aicage gemini
+aicage goose
+aicage opencode
+aicage qwen
 ```
 
 `aicage` mounts your project and your agent config into a container that already has a full dev toolchain and the agent.
 
 You can also add your own custom agents. See [Customization](Customization).
 
-### Example output of first run with agent codex
+If you want the fastest no-menu first run, use:
 
-[![Example output of first run with agent codex](screenshots/01-quickstart-with-yes-thumb.png)](screenshots/01-quickstart-with-yes.png)
+```bash
+aicage --menu none <agent>
+```
 
-## Full setup (optional)
+`--menu none` accepts suggested defaults and skips interactive menus.
 
-If you want full interactive setup instead of defaults:
+## Menu modes
+
+- `aicage <agent>` uses the default Textual configuration UI.
+- `aicage --menu simple <agent>` uses the classic line-based prompt menu.
+- `aicage --menu none <agent>` skips menus and uses defaults.
+
+Run `aicage <agent>` again whenever you want to review or change the saved config for that agent in
+the current project.
+
+Use `--config remove` only when you want to reset the saved config completely.
 
 1. Show project config path and contents:
 
    ```bash
-   aicage --config
+   aicage --config info
    ```
 
 2. Remove config if needed:
@@ -74,16 +86,6 @@ If you want full interactive setup instead of defaults:
    aicage --config remove
    aicage --config remove <agent>
    ```
-
-3. Run again without `--yes`:
-
-   ```bash
-   aicage <agent>
-   ```
-
-### Example output of full setup
-
-[![Example output of full setup](screenshots/02-full-config-start-thumb.png)](screenshots/02-full-config-start.png)
 
 ## Common scenarios
 
