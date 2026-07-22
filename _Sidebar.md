@@ -2,7 +2,6 @@
 - [Home](Home)
 - [How it works](How-It-Works)
 - [Entrypoint contract](Entrypoint-Contract)
-- [CLI options](CLI-Options)
 - [Docker run pass-through args](Docker-Args)
 - [Images and layers](Images)
 - [Base image tooling](Base-Image-Tooling)
@@ -15,3 +14,4 @@
 - [Security and trust](Security-and-Trust)
 - [Update behavior](Updates)
 - [How to debug](How-To-Debug)
+- [CLI options](CLI-Options)

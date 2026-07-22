@@ -3,7 +3,23 @@
 `aicage` lets you pass extra `docker run` options straight to Docker. This is useful for things like
 extra env vars, port publishing, or attaching to a specific Docker network.
 
-## Syntax
+## In the setup screen
+
+Open `Docker Args` in the setup screen when the container needs runtime flags that `aicage` itself
+does not model directly.
+
+![Docker args](screenshots/textual/Screenshot_docker_args.png)
+
+Typical examples:
+
+- add environment variables such as `-e FOO=bar`
+- publish ports such as `-p 3000:3000`
+- attach to a network such as `--network my-net`
+
+The values entered there are saved with the rest of the project config when you accept the
+overview.
+
+## CLI syntax
 
 Any arguments between `aicage` and the agent are treated as Docker args. You must separate them
 from the agent with `--`.
@@ -19,7 +35,7 @@ aicage [aicage options] <docker-args> -- <agent> [<agent-args>]
 `aicage` automatically forwards these host proxy env vars to local image builds and runtime when they are set:
 `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
 
-## Examples
+## CLI examples
 
 Set an environment variable inside the container (replace `<agent>` with your agent):
 
@@ -68,10 +84,10 @@ aicage -v pgdata:/var/lib/postgresql/data -- <agent>
 
 When you pass docker args, `aicage` uses them for the current run.
 
-- In the default Textual UI, they appear in the `Docker Args` section and are saved if you accept
-  the overview.
+- In the default setup screen, they appear in `Docker Args` and are saved if you accept the
+  overview.
 - With `--menu simple`, `aicage` asks whether to persist them for this project and agent.
 - With `--menu none`, defaults are accepted automatically, so passed docker args are persisted.
 
-To change or remove persisted args later, run `aicage <agent>` and edit `Docker Args` in the UI, or
-reset the saved config with `aicage --config remove [<agent>]`.
+To change or remove persisted args later, run `aicage <agent>` and edit `Docker Args` in the setup
+screen.

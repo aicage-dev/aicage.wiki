@@ -28,7 +28,7 @@ example `/mnt/c/...`).
 
 ## Config flow
 
-- On first run, `aicage <agent>` opens the default Textual configuration UI.
+- On first run, `aicage <agent>` opens the default setup screen.
 - The UI lets you review and change the saved config for that agent in the current project before
   starting.
 - Your per-project config lives at `~/.aicage/projects/<sha256>.yaml`.

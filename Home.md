@@ -2,40 +2,21 @@
 
 Run AI coding agents in Docker with a clean separation between your host and the agent runtime.
 
-## Start here
+## Quick start
 
-- [How it works](How-It-Works)
-- [CLI options](CLI-Options)
-- [Docker run pass-through args](Docker-Args)
-- [Images and layers](Images)
-- [Base image tooling](Base-Image-Tooling)
-- [Host networking](Host-Networking)
-- [Customization entry point](Customization)
-- [Known hiccups](Known-Hiccups)
-- [Security and trust](Security-and-Trust)
-- [Update behavior](Updates)
-- [How to debug](How-To-Debug)
-
-## First-time quick start
-
-- Prerequisites:
-  - Docker
-  - Python 3.10+ and `pipx`
-- Install:
+Install:
 
 ```bash
 pipx install aicage
 ```
 
-- Navigate to your project directory and run:
+In your project directory, run:
 
 ```bash
-cd /path/to/project
 aicage <agent>
 ```
 
-This opens the default Textual configuration UI where you can review and adjust the setup before
-starting.
+For a first useful run, you can simply press Enter or select `OK` in the setup overview.
 
 Built-in agent examples:
 
@@ -52,64 +33,82 @@ aicage opencode
 aicage qwen
 ```
 
-`aicage` mounts your project and your agent config into a container that already has a full dev toolchain and the agent.
+`aicage` mounts your project and your agent config into a container that already has a full dev
+toolchain and the agent.
 
 You can also add your own custom agents. See [Customization](Customization).
 
-If you want the fastest no-menu first run, use:
+## What you see first
+
+After `aicage <agent>` starts, you will see this setup overview:
+
+![Overview screen](screenshots/textual/Screenshot_overview.png)
+
+The overview brings the most common choices together in one place:
+
+- `Agent`: the built-in or custom agent you want to run.
+- `Base`: the base image used for the agent image. The suggested default is best for most users.
+- `Extensions`: optional local additions that install tools or request extra host shares.
+- `Docker Args`: extra `docker run` arguments such as `-e`, `-p`, or `--network`.
+- `Docker socket`: lets the agent use Docker on the host when you explicitly enable it.
+- `OK`: saves the current project config for that agent and starts the container.
+
+## Common next steps
+
+### Docker args
+
+If something about the container startup needs adjusting, open `Docker Args` in the setup screen.
+
+![Docker args](screenshots/textual/Screenshot_docker_args.png)
+
+Use it for normal `docker run` arguments such as:
 
 ```bash
-aicage --menu none <agent>
+-e FOO=bar
+-p 3000:3000
+--network my-net
 ```
 
-`--menu none` accepts suggested defaults and skips interactive menus.
+See [Docker run pass-through args](Docker-Args).
 
-## Menu modes
+### Extensions
 
-- `aicage <agent>` uses the default Textual configuration UI.
-- `aicage --menu simple <agent>` uses the classic line-based prompt menu.
-- `aicage --menu none <agent>` skips menus and uses defaults.
+Extensions let you add tools on top of an existing agent image. Quick start:
 
-Run `aicage <agent>` again whenever you want to review or change the saved config for that agent in
-the current project.
+![Extensions](screenshots/textual/Screenshot_extensions.png)
 
-Use `--config remove` only when you want to reset the saved config completely.
+```bash
+git clone https://github.com/aicage/aicage-custom-samples.git $HOME/.aicage-custom
+```
 
-1. Show project config path and contents:
+Then rerun `aicage <agent>` and select the extension in the setup screen.
+See [Extensions](Customization-Extensions).
 
-   ```bash
-   aicage --config info
-   ```
+### Docker socket access
 
-2. Remove config if needed:
-
-   ```bash
-   aicage --config remove
-   aicage --config remove <agent>
-   ```
+If you want the agent to run Docker commands, enable `Docker socket` in the setup screen.
 
 ## Common scenarios
 
-- Pass arguments to the agent:
-  - `aicage <agent> resume <session-id>`
-- Share additional host folders:
-  - `aicage --share ~/.m2 <agent>`
-  - `aicage --share /path/to/data:ro <agent>`
-  - Extensions can also define extra shares (host mounts).
-- Let the agent use Docker:
-  - `aicage --docker <agent>`
-- Set environment variables:
-  - `aicage -e FOO=bar -- <agent>`
-- Use proxies:
-  - `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
-  - See [CLI options](CLI-Options).
-- Use host networking or custom networks:
-  - See [Host networking](Host-Networking).
+- The agent itself needs arguments:
+  - Run `aicage <agent> ...` with the agent arguments after the agent name, for example
+    `aicage codex resume <session-id>`.
+- Software or tools are missing inside the container:
+  - Add an [extension](Customization-Extensions) to install tools on top of the agent image.
+- The container needs extra environment variables, ports, or network settings:
+  - Set them in `Docker Args` in the setup screen.
+- The agent should be able to run Docker commands:
+  - Enable `Docker socket` in the setup screen.
+- The container needs access to more host files:
+  - Add shares in the setup screen, or use extension-provided shares.
+- Networking or proxy behavior needs special handling:
+  - See [Docker run pass-through args](Docker-Args) and [Host networking](Host-Networking).
 - On Windows with a Linux container/WSL workspace:
-  - set `git config --global core.autocrlf true` on the Windows host to avoid line-ending diffs.
+  - Set `git config --global core.autocrlf true` on the Windows host to avoid line-ending diffs.
 - Run into first-use setup issues:
   - See [Known hiccups](Known-Hiccups).
-- Add custom tools/agents/base images:
+- Add custom tools, agents, or base images:
+  - [Customization](Customization)
   - [Extensions](Customization-Extensions)
   - [Custom agents](Customization-Agents)
   - [Custom base images](Customization-Base-Images)
@@ -128,3 +127,17 @@ Use `--config remove` only when you want to reset the saved config completely.
 | goose    | Goose CLI          | [https://goose-docs.ai](https://goose-docs.ai)                                     |
 | opencode | OpenCode           | [https://opencode.ai](https://opencode.ai)                                         |
 | qwen     | Qwen Code          | [https://qwenlm.github.io/qwen-code-docs](https://qwenlm.github.io/qwen-code-docs) |
+
+## More reading
+
+- [Customization](Customization)
+- [Docker run pass-through args](Docker-Args)
+- [Host networking](Host-Networking)
+- [Update behavior](Updates)
+- [Known hiccups](Known-Hiccups)
+- [Security and trust](Security-and-Trust)
+- [How it works](How-It-Works)
+- [How to debug](How-To-Debug)
+- [CLI options](CLI-Options)
+- [Images and layers](Images)
+- [Base image tooling](Base-Image-Tooling)
