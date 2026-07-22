@@ -40,6 +40,7 @@ starting.
 Built-in agent examples:
 
 ```bash
+aicage agy
 aicage claude
 aicage codex
 aicage copilot
@@ -117,6 +118,7 @@ Use `--config remove` only when you want to reset the saved config completely.
 
 | CLI      | Agent              | Homepage                                                                           |
 |----------|--------------------|------------------------------------------------------------------------------------|
+| agy      | Antigravity CLI    | [https://antigravity.google/docs/cli-overview](https://antigravity.google/docs/cli-overview) |
 | claude   | Claude Code        | [https://claude.com/product/claude-code](https://claude.com/product/claude-code)   |
 | codex    | Codex CLI          | [https://developers.openai.com/codex/cli](https://developers.openai.com/codex/cli) |
 | copilot  | GitHub Copilot CLI | [https://github.com/features/copilot/cli](https://github.com/features/copilot/cli) |
