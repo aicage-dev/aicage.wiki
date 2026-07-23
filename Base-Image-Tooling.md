@@ -29,7 +29,8 @@ This page summarizes what is included.
 - Gradle: current release from Gradle services.
 - Node.js (non-Alpine): latest LTS release from nodejs.org.
 - Rust: installed via rustup with `rustfmt` and `clippy`.
-- musl support: provided via distro-native packages on Debian and Red Hat family images; Alpine already uses musl as its native libc.
+- musl support: provided via distro-native packages on Debian and Red Hat family images; Alpine already uses musl as its
+  native libc.
 
 Exact versions may change over time as upstream releases move.
 

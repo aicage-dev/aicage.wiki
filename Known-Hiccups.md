@@ -26,8 +26,8 @@ After this reset, future runs should start normally.
 
 ## Windows host + Linux container line-ending diffs
 
-When using a Linux runtime (Docker/WSL) on a Windows host, Git can show unexpected diffs if line-ending conversion is
-not configured on the host.
+When using Linux containers on Windows, Git can show unexpected diffs if line-ending conversion is not configured on
+the host.
 
 Set this on the Windows host:
 
@@ -36,3 +36,10 @@ git config --global core.autocrlf true
 ```
 
 This prevents many CRLF/LF mismatch diffs in shared workspaces.
+
+## macOS with native Docker
+
+`aicage` has CI coverage for macOS startup paths, but it is not regularly tested on real macOS user machines.
+
+If you use native Docker on macOS and `aicage` does not start cleanly, please open an issue and include debug output.
+Treat this as best-effort support for now.

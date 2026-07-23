@@ -16,7 +16,7 @@ In your project directory, run:
 aicage <agent>
 ```
 
-For a first useful run, you can simply press Enter or select `OK` in the setup overview.
+For a first useful run, you can usually just press Enter or select `OK` when prompted.
 
 Built-in agent examples:
 
@@ -103,8 +103,10 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
   - Add shares in the setup screen, or use extension-provided shares.
 - Networking or proxy behavior needs special handling:
   - See [Docker run pass-through args](Docker-Args) and [Host networking](Host-Networking).
-- On Windows with a Linux container/WSL workspace:
+- On Windows:
   - Set `git config --global core.autocrlf true` on the Windows host to avoid line-ending diffs.
+- On macOS with native Docker:
+  - See [Known hiccups](Known-Hiccups) for the current support caveat.
 - Run into first-use setup issues:
   - See [Known hiccups](Known-Hiccups).
 - Add custom tools, agents, or base images:
