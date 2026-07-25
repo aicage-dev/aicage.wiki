@@ -37,6 +37,14 @@ git config --global core.autocrlf true
 
 This prevents many CRLF/LF mismatch diffs in shared workspaces.
 
+## Windows Git Bash clipboard sharing
+
+If clipboard sharing does not work in Git Bash on Windows, run this and restart Git Bash:
+
+```bash
+echo 'AllowSetSelection=yes' >> ~/.minttyrc
+```
+
 ## macOS with native Docker
 
 `aicage` has CI coverage for macOS startup paths, but it is not regularly tested on real macOS user machines.
