@@ -122,6 +122,7 @@ Use `Clipboard sharing` in the setup screen when agents should be able to copy t
 
 ## Built-in agents
 
+<!-- pyml disable line-length -->
 | CLI      | Agent              | Homepage                                                                                     |
 |----------|--------------------|----------------------------------------------------------------------------------------------|
 | agy      | Antigravity CLI    | [https://antigravity.google/docs/cli-overview](https://antigravity.google/docs/cli-overview) |
@@ -134,6 +135,7 @@ Use `Clipboard sharing` in the setup screen when agents should be able to copy t
 | goose    | Goose CLI          | [https://goose-docs.ai](https://goose-docs.ai)                                               |
 | opencode | OpenCode           | [https://opencode.ai](https://opencode.ai)                                                   |
 | qwen     | Qwen Code          | [https://qwenlm.github.io/qwen-code-docs](https://qwenlm.github.io/qwen-code-docs)           |
+<!-- pyml enable line-length -->
 
 ## More reading
 
