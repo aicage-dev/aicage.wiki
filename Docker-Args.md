@@ -61,7 +61,7 @@ Use host network mode (when supported by your Docker environment, see also [Host
 aicage --network host -- <agent>
 ```
 
-Mount an extra directory (in addition to your project mount):
+Mount an existing directory or file (in addition to your project directory):
 
 ```bash
 aicage --share ~/.cache <agent>

@@ -1,7 +1,7 @@
 # Extensions
 
 Extensions add extra tools on top of an existing agent image. They are defined locally under
-`~/.aicage-custom/extensions/` and are applied in the order you select them.
+`~/.aicage-custom/extensions/`.
 
 Extensions are the normal answer when software or tools are missing inside the container.
 
@@ -49,7 +49,7 @@ shares: # optional
 ```
 
 `shares` can be used to define host mounts. Each entry uses the same syntax as `--share`: `HOST`
-or `HOST:ro`.
+or `HOST:ro`. The host path must already exist.
 
 ## Scripts
 
