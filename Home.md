@@ -52,7 +52,6 @@ The overview brings the most common choices together in one place:
 - `Extensions`: optional local additions that install tools or request extra host shares.
 - `Docker Args`: extra `docker run` arguments such as `-e`, `-p`, or `--network`.
 - `Docker socket`: lets the agent use Docker on the host when you explicitly enable it.
-- `Clipboard sharing`: lets agents write to clipboard.
 - `OK`: saves the current project config for that agent and starts the container.
 
 ## Common next steps
@@ -93,10 +92,6 @@ See [Extensions](Customization-Extensions).
 ### Docker socket access
 
 If you want the agent to run Docker commands, enable `Docker socket` in the setup screen.
-
-### Clipboard sharing
-
-Use `Clipboard sharing` in the setup screen when agents should be able to copy text out.
 
 ## Common scenarios
 

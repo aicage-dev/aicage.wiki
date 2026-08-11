@@ -37,13 +37,29 @@ git config --global core.autocrlf true
 
 This prevents many CRLF/LF mismatch diffs in shared workspaces.
 
-## Windows Git Bash clipboard sharing
+## tmux clipboard with terminal OSC 52
 
-If clipboard sharing does not work in Git Bash on Windows, run this and restart Git Bash:
+Some agents, including OpenCode, write clipboard content through OSC 52 escape sequences. In tmux this may need
+explicit clipboard support enabled first.
 
-```bash
-echo 'AllowSetSelection=yes' >> ~/.minttyrc
+Add this to `~/.tmux.conf`:
+
+```text
+set -s set-clipboard on
+set -as terminal-features ',*:clipboard'
 ```
+
+Restart tmux after updating the config.
+
+## Windows Git Bash clipboard with terminal OSC 52
+
+If OSC 52 clipboard writes do not work in Git Bash on Windows, add this to `~/.minttyrc`:
+
+```text
+AllowSetSelection=yes
+```
+
+Restart Git Bash after updating the config.
 
 ## macOS with native Docker
 
