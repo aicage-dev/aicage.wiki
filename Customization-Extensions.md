@@ -63,5 +63,5 @@ are `BASE_IMAGE` and `EXTENSION`.
 
 ## Examples
 
-- [Act sample](https://github.com/aicage/aicage-custom-samples/tree/main/extensions/act)
-- [Marker sample](https://github.com/aicage/aicage-custom-samples/tree/main/extensions/marker)
+- [Act (local GitHub runner)](https://github.com/aicage/aicage-custom-samples/tree/main/extensions/act)
+- [ShellCheck](https://github.com/aicage/aicage-custom-samples/tree/main/extensions/shellcheck)

@@ -32,7 +32,7 @@ The entrypoint reacts to these environment variables:
 For the common Linux case, `aicage` passes a host-like runtime identity:
 
 - `AICAGE_UID` and `AICAGE_GID` match the host user
-- `AICAGE_HOST_USER` matches the host user name
+- `AICAGE_HOST_USER` matches the host username
 - `AICAGE_HOME` matches the mounted home path in the container
 
 The entrypoint then:
