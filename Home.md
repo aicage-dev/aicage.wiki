@@ -150,3 +150,4 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 - [CLI options](CLI-Options)
 - [Images and layers](Images)
 - [Base image tooling](Base-Image-Tooling)
+- [IDE plugin example](IDE-Plugins)

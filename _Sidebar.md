@@ -15,3 +15,4 @@
 - [Update behavior](Updates)
 - [How to debug](How-To-Debug)
 - [CLI options](CLI-Options)
+- [IDE plugin example](IDE-Plugins)
