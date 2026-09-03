@@ -6,4 +6,4 @@ agent=${name#aicage-}
 agent=${agent%%.*}
 
 # run agent in aicage container while passing arguments
-exec aicage --stdio --menu none "$agent" "$@"
+exec /home/stefan/development/github/aicage/aicage/.venv/bin/aicage --menu none "$agent" "$@"

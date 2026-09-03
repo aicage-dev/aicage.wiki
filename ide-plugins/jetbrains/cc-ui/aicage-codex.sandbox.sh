@@ -14,7 +14,6 @@ agent=${agent%%.*}
 # run agent in aicage container (with extra args) while passing arguments
 # '--' before the agent is needed for aicage to parse extra args for docker-run
 exec aicage \
-  --stdio \
   --menu none \
   --cap-add SYS_ADMIN \
   --security-opt seccomp=unconfined \
