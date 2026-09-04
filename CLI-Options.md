@@ -8,7 +8,8 @@ For normal interactive use, run:
 aicage <agent>
 ```
 
-That opens the default setup screen.
+That opens the default setup screen when stdin is a TTY. Without a TTY, such as from an IDE plugin, it accepts
+defaults without displaying a menu.
 
 ## Core options
 
@@ -23,7 +24,8 @@ That opens the default setup screen.
 
 ## Menu modes
 
-- `aicage <agent>` and `aicage --menu ui <agent>` use the default setup screen.
+- `aicage <agent>` uses the default setup screen with a TTY and accepts defaults without a TTY.
+- `aicage --menu ui <agent>` always uses the default setup screen.
 - `aicage --menu simple <agent>` uses the older line-based prompt flow.
 - `aicage --menu none <agent>` skips menus and accepts defaults.
 

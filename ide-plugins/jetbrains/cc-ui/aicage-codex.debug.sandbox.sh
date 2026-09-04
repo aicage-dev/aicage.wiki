@@ -31,7 +31,6 @@ log_file="$log_dir/$agent-$(date +%Y%m%d-%H%M%S).log"
 # run agent in aicage container (with extra args) while passing arguments and logging stderr output
 # '--' before the agent is needed for aicage to parse extra args for docker-run
 exec aicage \
-  --menu none \
   --cap-add SYS_ADMIN \
   --security-opt seccomp=unconfined \
   --security-opt apparmor=unconfined \

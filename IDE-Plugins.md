@@ -10,7 +10,8 @@ Codex. Other IDEs and agents need a suitable plugin plus an equivalent shim scri
 
 - Install `aicage` and make sure `aicage claude` or `aicage codex` works from a terminal in the project.
 - Complete the normal first-run setup in that terminal.
-- IDE plugins cannot display aicage's setup UI. Configuration per project folder must be done in the terminal.
+- IDE plugins cannot display aicage's setup UI, so aicage automatically accepts defaults for their non-TTY launches.
+- Configuration per project folder must be done in the terminal.
 
 > **Note:** Automated image pulls and building by aicage are silent and auto-confirmed in such plugins and may cause
 > response delays when aicage detects remote updates of images or agent versions.  
@@ -129,7 +130,7 @@ command and its arguments, and captures aicage stderr, in a `log` subfolder next
 ## Adapting this for another IDE plugin or agent
 
 The plugin must allow setting a path to the agents executable. Create a shim script per agent that runs
-`aicage --menu none <agent> "$@"`, make it executable, and select it as the plugin's executable path.
+`aicage <agent> "$@"`, make it executable, and select it as the plugin's executable path.
 
 The shims on this page are specific to CC GUI, Claude Code, and Codex. They are examples rather than a
 universal IDE plugin integration.
