@@ -29,3 +29,25 @@ Each layer can come from:
 - Custom definitions you place under `~/.aicage-custom`.
 
 If a custom definition uses the same name as a built-in one, the custom entry overrides it.
+
+## Inspect image contents
+
+Published aicage images include an SPDX software bill of materials (SBOM) listing the packages installed in a specific
+image and platform.
+
+Download the helper script, make it executable, and show the installed packages. Replace `<image-reference>` with the
+image tag or digest you want to inspect, for example `ghcr.io/aicage/aicage:codex-fedora`:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/gh-workflow/image-sbom/v1/scripts/show-sbom.sh
+chmod +x show-sbom.sh
+./show-sbom.sh --packages <image-reference>
+```
+
+The default platform is `linux/amd64`. Pass `--platform linux/arm64` to inspect the arm64 SBOM instead. Omit
+`--packages` to print the complete SPDX document.
+
+The script requires Docker with Buildx, [`jq`](https://jqlang.org/), and
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/). It reads the SPDX SBOM attested to an image.
+
+For image provenance, see [Image provenance](Security-and-Trust#image-provenance).

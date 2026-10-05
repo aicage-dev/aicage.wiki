@@ -44,6 +44,20 @@ Checks include:
 
 Runtime note: local runtime enforces signature checks. It does not run full SLSA verification locally.
 
+For the installed-package list, see [Inspect image contents](Images#inspect-image-contents).
+
+### Image provenance
+
+To inspect an image's platform manifests and attached provenance attestations, replace `<image-reference>` with the
+image tag or digest you want to inspect, for example `ghcr.io/aicage/aicage:codex-fedora`:
+
+```bash
+docker buildx imagetools inspect <image-reference>
+```
+
+The image config labels identify the immediate aicage base image. Its SLSA provenance attestation records the source
+image digest used to build that base image.
+
 ### Docker rootless mode
 
 - `aicage` supports hosts that use a [rootless Docker](https://docs.docker.com/engine/security/rootless/) daemon.
