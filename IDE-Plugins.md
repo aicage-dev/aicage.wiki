@@ -1,84 +1,115 @@
-# Use aicage from IDE plugins
+# Use aicage in IDEs
 
-An IDE plugin can start `aicage` instead of starting an agent CLI directly. The plugin keeps its IDE interface while
-`aicage` runs the agent in its container.
+Run your coding agent where you work: in your IDE. The IDE keeps its chat and editor integration, while aicage runs
+the agent safely in its Docker container.
 
-This page uses the JetBrains **CC GUI (Claude or Codex)** plugin as a working example. It supports Claude Code and
-Codex. Other IDEs and agents need a suitable plugin plus an equivalent shim script.
+- [First launch](#first-launch)
+- [Agents with ACP](#agents-with-acp)
+  - [Codex](#codex)
+    - [JetBrains AI Assistant](#jetbrains-ai-assistant)
+    - [Visual Studio Code](#visual-studio-code)
+- [Agents without ACP](#agents-without-acp)
+  - [Claude Code](#claude-code)
+    - [JetBrains](#jetbrains)
+    - [Visual Studio Code](#visual-studio-code-1)
 
-## Prerequisites
+## First launch
 
-- Install `aicage` and make sure `aicage claude` or `aicage codex` works from a terminal in the project.
-- Complete the normal first-run setup in that terminal.
-- IDE plugins cannot display aicage's setup UI, so aicage automatically accepts defaults for their non-TTY launches.
-- Configuration per project folder must be done in the terminal.
+Connect the agent in your IDE using one of the sections below. aicage starts it with the project defaults when no
+project configuration exists yet. The first launch may take longer while aicage downloads and prepares the agent
+image.
 
-> **Note:** Automated image pulls and building by aicage are silent and auto-confirmed in such plugins and may cause
-> response delays when aicage detects remote updates of images or agent versions.  
-> This occurs typically about once a week and the plugin seems to handle it fine.
+Use the ACP section when your agent supports ACP directly or through a bridge. Otherwise, use its IDE plugin with an
+aicage shim.
 
-## Agent shim scripts
+## Agents with ACP
 
-Download the shim scripts to a folder of your choice and make them executable.
+If your agent has [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) support, use it with an ACP-capable
+IDE plugin. Some agents provide ACP directly; others can use a separate ACP bridge project.
 
-- Claude Code: [aicage-claude.sh](ide-plugins/jetbrains/cc-ui/aicage-claude.sh)
-- Codex: [aicage-codex.sh](ide-plugins/jetbrains/cc-ui/aicage-codex.sh)
+For example, OpenCode uses:
 
-To download and setup, run:
-
-```bash
-# Define target folder (change to your liking)
-export AICAGE_IDE_PLUGINS="$HOME/.aicage/ide-plugins/jetbrains/cc-ui"
-# Create target folder
-mkdir -p "$AICAGE_IDE_PLUGINS"
-# Download script for Claude Code
-curl -fsSLo "$AICAGE_IDE_PLUGINS/aicage-claude.sh" \
-  https://raw.githubusercontent.com/wiki/aicage/aicage/ide-plugins/jetbrains/cc-ui/aicage-claude.sh
-# Download script for Codex
-curl -fsSLo "$AICAGE_IDE_PLUGINS/aicage-codex.sh" \
-  https://raw.githubusercontent.com/wiki/aicage/aicage/ide-plugins/jetbrains/cc-ui/aicage-codex.sh
-# Make scripts executable
-chmod +x "$AICAGE_IDE_PLUGINS"/aicage-*.sh
+```text
+aicage opencode acp
 ```
 
-<details>
+Use the ACP command documented by your chosen agent.
 
-<summary>Alternative: agent shim scripts with debug logging</summary>
+### Codex
 
-### Alternative: agent shim scripts with debug logging
+Install the public ACP bridge:
 
-These alternative scripts record the launch command and its arguments, and capture aicage stderr, in a `log` subfolder
-next to the script.
+```bash
+npm install -g @agentclientprotocol/codex-acp
+```
 
-- Claude Code: [aicage-claude.debug.sh](ide-plugins/jetbrains/cc-ui/aicage-claude.debug.sh)
-- Codex: [aicage-codex.debug.sh](ide-plugins/jetbrains/cc-ui/aicage-codex.debug.sh)
+The aicage package includes an ACP shim. Run this to print its full path:
 
-Use them for debugging when you run into issues.
+```bash
+aicage_root=$(dirname "$(dirname "$(readlink -f "$(command -v aicage)")")")
+printf '%s\n' "$aicage_root/config/ide-plugins/aicage-codex-acp.sh"
+```
 
-</details>
+#### JetBrains AI Assistant
 
-## JetBrains: CC GUI (Claude or Codex)
+In the AI Chat tool window, select **Add Custom Agent** and add this entry, replacing `/full/path/to/` with the
+printed directory:
 
-<details>
+```json
+{
+  "agent_servers": {
+    "aicage-codex": {
+      "command": "/full/path/to/aicage-codex-acp.sh"
+    }
+  }
+}
+```
 
-<summary>Codex path overrides in pending PR #1738.</summary>
+The agent then appears in AI Chat. JetBrains' [ACP configuration guide](https://www.jetbrains.com/help/ai-assistant/acp.html)
+has the current UI details.
 
-> **Codex path overrides in pending PR #1738:**  
-> The Codex executable-path override is currently in a pending
-> [pull request #1738](https://github.com/zhukunpenglinyutong/jetbrains-cc-gui/pull/1738).  
-> If the official plugin does not offer that setting yet, download
-> [idea-claude-code-gui-0.5.4.zip](https://github.com/aicage-dev/jetbrains-cc-gui/releases/download/v0.5.4-pr01/idea-claude-code-gui-0.5.4.zip)
-> from the release [v0.5.4-pr01](https://github.com/aicage-dev/jetbrains-cc-gui/releases/tag/v0.5.4-pr01) in the plugin
-> repo fork, then install it using **Settings → Plugins → gear menu → Install Plugin from Disk**.
+#### Visual Studio Code
 
-</details>
+Install [ACP Client](https://marketplace.visualstudio.com/items?itemName=formulahendry.acp-client), then add this to
+user `settings.json`, replacing `/full/path/to/` with the printed directory:
+
+```json
+{
+  "acp.agents": {
+    "aicage-codex": {
+      "command": "/full/path/to/aicage-codex-acp.sh"
+    }
+  }
+}
+```
+
+Open the ACP Client panel from the Activity Bar, select `aicage-codex`, and connect.
+
+The official Codex extension is not recommended: it uses `$HOME` as its current working directory by default, which
+causes aicage to mount the host home directory.
+
+## Agents without ACP
+
+### Claude Code
+
+Use the agent's IDE plugin and point its executable setting at an aicage shim for your IDE and agent.
+
+#### JetBrains
 
 Install [CC GUI (Claude or Codex)](https://plugins.jetbrains.com/plugin/29342-cc-gui-claude-or-codex-).
 
-In the CC GUI settings, set the local executable-path override for the agents to the path of the shim scripts:
+##### Bundled shim scripts
+
+The aicage package includes this script. Run this to print its full path:
+
+```bash
+aicage_root=$(dirname "$(dirname "$(readlink -f "$(command -v aicage)")")")
+printf '%s\n' "$aicage_root/config/ide-plugins/aicage-claude.sh"
+```
+
+In the CC GUI settings, set the local executable-path override to the printed path:
 
 - Claude CLI Path (override)
-- Codex CLI Path (override)
 
 <details>
 
@@ -88,49 +119,37 @@ In the CC GUI settings, set the local executable-path override for the agents to
 
 </details>
 
-## Codex sandbox mode
-
-Set CC GUI's **Codex Sandbox Mode** to **danger-full-access**.
-
 <details>
 
-<summary>Screenshot of CC GUI settings for Codex sandbox mode</summary>
+<summary>Having trouble starting a shim?</summary>
 
-![CC GUI Codex Sandbox Mode set to danger-full-access](screenshots/ide-plugins/CC-GUI-codex-sandbox-mode.png)
+The debug shims record the launch command and arguments and capture aicage standard error. Use one temporarily while
+investigating a setup problem:
+
+- Claude Code: replace `aicage-claude.sh` in the printed path with `aicage-claude.debug.sh`
+
+The logs are in `~/.aicage/logs/ide-plugins/claude/`.
 
 </details>
 
-This setting controls Codex's sandbox *inside* the aicage container without granting it full access to the host.
+#### Visual Studio Code
 
-<details>
+Install [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) from the Extensions
+view (`Ctrl+Shift+X`).
 
-<summary>Alternative: keep Codex's sandbox enabled</summary>
+The aicage package includes a shim. Run this to print its full path:
 
-## Alternative: keep Codex's sandbox enabled
-
-This is usually unnecessary when using aicage, but you can keep Codex in `workspace-write` sandboxed mode.
-Codex will then use Bubblewrap, which requires extra permissions from the outer Docker container.
-
-Use [aicage-codex.sandbox.sh](ide-plugins/jetbrains/cc-ui/aicage-codex.sandbox.sh) as the Codex path override instead. It adds these
-extra arguments to docker-run to make `bubblewrap` work:
-
-```text
---cap-add SYS_ADMIN
---security-opt seccomp=unconfined
---security-opt apparmor=unconfined
+```bash
+aicage_root=$(dirname "$(dirname "$(readlink -f "$(command -v aicage)")")")
+printf '%s\n' "$aicage_root/config/ide-plugins/aicage-vscode-claude.sh"
 ```
 
-### Debug shim script for Codex sandbox mode
+Open Settings (`Ctrl+,`) and set:
 
-For debugging use [aicage-codex.debug.sandbox.sh](ide-plugins/jetbrains/cc-ui/aicage-codex.debug.sandbox.sh). It records the launch
-command and its arguments, and captures aicage stderr, in a `log` subfolder next to the script.
+- Search for `claudeCode.claudeProcessWrapper` and set it to the printed shim path.
 
-</details>
+Reload the window after changing a path: open the Command Palette (`Ctrl+Shift+P`) and run
+**Developer: Reload Window**.
 
-## Adapting this for another IDE plugin or agent
-
-The plugin must allow setting a path to the agents executable. Create a shim script per agent that runs
-`aicage <agent> "$@"`, make it executable, and select it as the plugin's executable path.
-
-The shims on this page are specific to CC GUI, Claude Code, and Codex. They are examples rather than a
-universal IDE plugin integration.
+For temporary debugging, replace the final `.sh` in the printed path with `.debug.sh`. The logs are in
+`~/.aicage/logs/ide-plugins/claude/`.

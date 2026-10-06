@@ -1,10 +1,5 @@
 #!/bin/sh
 
-# parse agent from this scripts filename (format 'aicage-<agent>.*')
-name=${0##*/}
-agent=${name#aicage-}
-agent=${agent%%.*}
-
 # Extra args for sandbox
 # Codex uses bubblewrap as sandbox on Linux with '--sandbox' and/or some network settings.
 # For simplicity use of bubblewrap is assumed here, which requires docker run args:
@@ -17,4 +12,4 @@ exec aicage \
   --cap-add SYS_ADMIN \
   --security-opt seccomp=unconfined \
   --security-opt apparmor=unconfined \
-  -- "$agent" "$@"
+  -- codex "$@"

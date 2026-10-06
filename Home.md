@@ -10,13 +10,7 @@ Install:
 pipx install aicage
 ```
 
-In your project directory, run:
-
-```bash
-aicage <agent>
-```
-
-For a first useful run, you can usually just press Enter or select `OK` when prompted.
+### Choose your agent
 
 Built-in agent examples:
 
@@ -33,14 +27,26 @@ aicage opencode
 aicage qwen
 ```
 
-`aicage` mounts your project and your agent config into a container that already has a full dev
-toolchain and the agent.
-
 You can also add your own custom agents. See [Customization](Customization).
 
-## What you see first
+### Use aicage in your IDE
 
-After `aicage <agent>` starts, you will see this setup overview:
+Use aicage from your IDE when your agent and IDE have a compatible integration. Keep the chat and editor integration
+you know, while aicage runs the agent in its Docker container.
+
+See [Use aicage in IDEs](IDE-Plugins) to connect an ACP-capable agent or an agent-specific IDE plugin.
+
+## Configure a project when needed
+
+When the agent needs extra tools, access to files outside the project, Docker, or other container settings, run this
+from the project directory:
+
+```bash
+aicage <agent>
+```
+
+The setup overview saves these choices for the project. To start with the defaults, press Enter or select `OK` when
+prompted:
 
 ![Overview screen](screenshots/textual/Screenshot_overview.png)
 
@@ -54,7 +60,7 @@ The overview brings the most common choices together in one place:
 - `Docker socket`: lets the agent use Docker on the host when you explicitly enable it.
 - `OK`: saves the current project config for that agent and starts the container.
 
-## Common next steps
+## Common project changes
 
 ### Bind mounts
 
@@ -139,6 +145,7 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 
 ## More reading
 
+- [Use aicage in IDEs](IDE-Plugins)
 - [Customization](Customization)
 - [Docker run pass-through args](Docker-Args)
 - [Host networking](Host-Networking)
@@ -150,4 +157,3 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 - [CLI options](CLI-Options)
 - [Images and layers](Images)
 - [Base image tooling](Base-Image-Tooling)
-- [IDE plugin example](IDE-Plugins)

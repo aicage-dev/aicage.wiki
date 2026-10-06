@@ -1,9 +1,6 @@
 #!/bin/sh
 
-# parse agent from this scripts filename (format 'aicage-<agent>.*')
-name=${0##*/}
-agent=${name#aicage-}
-agent=${agent%%.*}
+agent=codex
 
 # setup log dir and file
 script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
