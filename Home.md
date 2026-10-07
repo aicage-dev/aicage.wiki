@@ -27,6 +27,7 @@ aicage kimi
 aicage kiro-cli
 aicage opencode
 aicage qwen
+aicage vibe
 ```
 
 You can also add your own custom agents. See [Customization](Customization).
@@ -145,6 +146,7 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 | kiro-cli | Kiro CLI           | [https://kiro.dev/cli/](https://kiro.dev/cli/)                                     |
 | opencode | OpenCode           | [https://opencode.ai](https://opencode.ai)                                         |
 | qwen     | Qwen Code          | [https://qwenlm.github.io/qwen-code-docs](https://qwenlm.github.io/qwen-code-docs) |
+| vibe     | Mistral Vibe CLI   | [https://docs.mistral.ai/vibe/code/](https://docs.mistral.ai/vibe/code/)           |
 <!-- pyml enable line-length -->
 
 ## More reading
