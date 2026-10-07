@@ -15,6 +15,7 @@ pipx install aicage
 Built-in agent examples:
 
 ```bash
+aicage amp
 aicage claude
 aicage codex
 aicage copilot
@@ -129,6 +130,7 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 <!-- pyml disable line-length -->
 | CLI      | Agent              | Homepage                                                                           |
 |----------|--------------------|------------------------------------------------------------------------------------|
+| amp      | Amp CLI            | [https://ampcode.com/docs/cli](https://ampcode.com/docs/cli)                       |
 | claude   | Claude Code        | [https://claude.com/product/claude-code](https://claude.com/product/claude-code)   |
 | codex    | Codex CLI          | [https://developers.openai.com/codex/cli](https://developers.openai.com/codex/cli) |
 | copilot  | GitHub Copilot CLI | [https://github.com/features/copilot/cli](https://github.com/features/copilot/cli) |
