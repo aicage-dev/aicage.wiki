@@ -19,7 +19,6 @@ aicage agy
 aicage claude
 aicage codex
 aicage copilot
-aicage crush
 aicage droid
 aicage gemini
 aicage goose
@@ -135,7 +134,6 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 | claude   | Claude Code        | [https://claude.com/product/claude-code](https://claude.com/product/claude-code)             |
 | codex    | Codex CLI          | [https://developers.openai.com/codex/cli](https://developers.openai.com/codex/cli)           |
 | copilot  | GitHub Copilot CLI | [https://github.com/features/copilot/cli](https://github.com/features/copilot/cli)           |
-| crush    | Crush              | [https://github.com/charmbracelet/crush](https://github.com/charmbracelet/crush)             |
 | droid    | Factory CLI        | [https://factory.ai/product/cli](https://factory.ai/product/cli)                             |
 | gemini   | Gemini CLI         | [https://geminicli.com](https://geminicli.com)                                               |
 | goose    | Goose CLI          | [https://goose-docs.ai](https://goose-docs.ai)                                               |
