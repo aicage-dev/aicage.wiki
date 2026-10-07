@@ -24,6 +24,7 @@ aicage droid
 aicage gemini
 aicage goose
 aicage kimi
+aicage kiro-cli
 aicage opencode
 aicage qwen
 ```
@@ -140,7 +141,8 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 | droid    | Factory CLI        | [https://factory.ai/product/cli](https://factory.ai/product/cli)                   |
 | gemini   | Gemini CLI         | [https://geminicli.com](https://geminicli.com)                                     |
 | goose    | Goose CLI          | [https://goose-docs.ai](https://goose-docs.ai)                                     |
-| kimi     | Kimi Code CLI      | [https://www.kimi.com/code](https://www.kimi.com/code)   |
+| kimi     | Kimi Code CLI      | [https://www.kimi.com/code](https://www.kimi.com/code)                             |
+| kiro-cli | Kiro CLI           | [https://kiro.dev/cli/](https://kiro.dev/cli/)                                     |
 | opencode | OpenCode           | [https://opencode.ai](https://opencode.ai)                                         |
 | qwen     | Qwen Code          | [https://qwenlm.github.io/qwen-code-docs](https://qwenlm.github.io/qwen-code-docs) |
 <!-- pyml enable line-length -->
