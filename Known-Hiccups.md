@@ -12,6 +12,16 @@ Use authentication options that give you a URL and code to open manually on the 
 
 This is typically a one-time setup per agent.
 
+## Goose keyring storage
+
+Goose must be configured on the host with file-based secret storage:
+
+```bash
+GOOSE_DISABLE_KEYRING=1 goose configure
+```
+
+If Goose was configured without this, the key is in the host keyring and `aicage` cannot use it.
+
 ## Claude first run with empty `~/.claude.json`
 
 If no Claude config exists on the host yet, `~/.claude.json` may be created as an empty file on first run. Claude
