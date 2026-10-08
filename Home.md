@@ -21,7 +21,6 @@ aicage claude
 aicage codex
 aicage copilot
 aicage droid
-aicage gemini
 aicage goose
 aicage kimi
 aicage kiro-cli
@@ -140,7 +139,6 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 | codex    | Codex CLI          | [https://developers.openai.com/codex/cli](https://developers.openai.com/codex/cli) |
 | copilot  | GitHub Copilot CLI | [https://github.com/features/copilot/cli](https://github.com/features/copilot/cli) |
 | droid    | Factory CLI        | [https://factory.ai/product/cli](https://factory.ai/product/cli)                   |
-| gemini   | Gemini CLI         | [https://geminicli.com](https://geminicli.com)                                     |
 | goose    | Goose CLI          | [https://goose-docs.ai](https://goose-docs.ai)                                     |
 | kimi     | Kimi Code CLI      | [https://www.kimi.com/code](https://www.kimi.com/code)                             |
 | kiro-cli | Kiro CLI           | [https://kiro.dev/cli/](https://kiro.dev/cli/)                                     |
