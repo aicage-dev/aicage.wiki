@@ -35,7 +35,7 @@ You can also add your own custom agents. See [Customization](Customization).
 Use aicage from your IDE when your agent and IDE have a compatible integration. Keep the chat and editor integration
 you know, while aicage runs the agent in its Docker container.
 
-See [Use aicage in IDEs](IDE-Plugins) to connect an ACP-capable agent or an agent-specific IDE plugin.
+Follow the [IDE setup in the README](https://github.com/aicage/aicage#use-aicage-in-your-ide) to connect an ACP-capable agent or an agent-specific IDE plugin.
 
 ## Configure a project when needed
 
@@ -147,7 +147,6 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 
 ## More reading
 
-- [Use aicage in IDEs](IDE-Plugins)
 - [Customization](Customization)
 - [Docker run pass-through args](Docker-Args)
 - [Host networking](Host-Networking)

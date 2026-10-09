@@ -1,6 +1,5 @@
 <!-- pyml disable-next-line md041,md032 -->
 - [Home](Home)
-- [Use aicage in IDEs](IDE-Plugins)
 - [How it works](How-It-Works)
 - [Entrypoint contract](Entrypoint-Contract)
 - [Docker run pass-through args](Docker-Args)
