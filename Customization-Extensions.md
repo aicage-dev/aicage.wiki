@@ -64,4 +64,4 @@ are `BASE_IMAGE` and `EXTENSION`.
 ## Examples
 
 - [Act (local GitHub runner)](https://github.com/aicage/aicage-custom-samples/tree/main/extensions/act)
-- [ShellCheck](https://github.com/aicage/aicage-custom-samples/tree/main/extensions/shellcheck)
+- [syft](https://github.com/aicage/aicage-custom-samples/tree/main/extensions/syft)
