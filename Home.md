@@ -1,6 +1,54 @@
 # aicage wiki
 
-Run AI coding agents in Docker with a clean separation between your host and the agent runtime.
+Give coding agents your project files, not your whole computer.
+
+`aicage` runs AI coding agents in containers while you work on the same local project files.
+
+## Why use `aicage`?
+
+Agents need deep access (read code, run commands, install dependencies).
+Their built-in safety checks are naturally limited.
+
+Running agents in containers gives a hard boundary – with `aicage` the experience stays the same.
+
+- Work with the same project files as the agent
+- Configure shared folders, agent images, and runtime options
+- Same paths and user inside the container[^windows-paths]
+- Pre-built and tested images
+- Automatic updates for agents and images
+
+[^windows-paths]: On Windows, run `aicage` from WSL for matching paths and user. Native Windows paths are mounted under `/mnt/<drive>` and the container runs as `root`.
+
+See [Why cage agents?](#why-cage-agents) for the full rationale.
+
+## Built-in agents
+
+Use one of these builtin CLI agents or [add your own](Customization).
+
+<!-- pyml disable line-length -->
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/amp.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://ampcode.com/docs/cli">Amp CLI</a> · <code>amp</code></td>
+    <td><a href="https://docs.augmentcode.com/cli">Auggie CLI</a> · <code>auggie</code></td>
+    <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/claude.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://claude.com/product/claude-code">Claude Code</a> · <code>claude</code></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/codex.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://developers.openai.com/codex/cli">Codex CLI</a> · <code>codex</code></td>
+    <td><a href="https://github.com/features/copilot/cli">GitHub Copilot CLI</a> · <code>copilot</code></td>
+    <td><a href="https://factory.ai/product/cli">Factory CLI</a> · <code>droid</code></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/goose.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://goose-docs.ai">Goose CLI</a> · <code>goose</code></td>
+    <td><a href="https://kiro.dev/cli/">Kiro CLI</a> · <code>kiro-cli</code></td>
+    <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/opencode.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://opencode.ai">OpenCode</a> · <code>opencode</code></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/qwen.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://qwenlm.github.io/qwen-code-docs">Qwen Code</a> · <code>qwen</code></td>
+    <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/mistral.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://docs.mistral.ai/vibe/code/">Mistral Vibe CLI</a> · <code>vibe</code></td>
+    <td></td>
+  </tr>
+</table>
+<!-- pyml enable line-length -->
 
 ## Quick start
 
@@ -10,46 +58,29 @@ Install:
 pipx install aicage
 ```
 
-### Choose your agent
+### First run
 
-Built-in agent examples:
-
-```bash
-aicage amp
-aicage auggie
-aicage claude
-aicage codex
-aicage copilot
-aicage droid
-aicage goose
-aicage kiro-cli
-aicage opencode
-aicage qwen
-aicage vibe
-```
-
-You can also add your own custom agents. See [Customization](Customization).
-
-### Use aicage in your IDE
-
-Use aicage from your IDE when your agent and IDE have a compatible integration. Keep the chat and editor integration
-you know, while aicage runs the agent in its Docker container.
-
-Follow the [IDE setup in the README](https://github.com/aicage/aicage#use-aicage-in-your-ide) to connect an ACP-capable agent or an agent-specific IDE plugin.
-
-## Configure a project when needed
-
-When the agent needs extra tools, access to files outside the project, Docker, or other container settings, run this
-from the project directory:
+In your project directory, start the agent you want to use:
 
 ```bash
 aicage <agent>
 ```
 
-The setup overview saves these choices for the project. To start with the defaults, press Enter or select `OK` when
-prompted:
+Accept the setup choices, then sign in or confirm that the agent is already signed in.
 
-![Overview screen](screenshots/textual/Screenshot_overview.png)
+> - Prefer file-based credential storage or API keys; keyring-based auth does not work.
+> - If sign-in fails, sign in with the agent on the host, then try again.
+
+## Change a project's setup
+
+Run `aicage <agent>` from the project directory to change the agent's container setup. Your IDE uses the saved
+project configuration.
+
+### Configuration menu
+
+After `aicage <agent>` starts, you will see this setup overview:
+
+![Overview screen](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_overview.png)
 
 The overview brings the most common choices together in one place:
 
@@ -69,9 +100,9 @@ Use `Bind Mounts` when the agent needs access to files or directories outside th
 
 ### Docker args
 
-If something about the container startup needs adjusting, open `Docker Args` in the setup screen.
+To adjust how the container starts, open `Docker Args` in the setup screen.
 
-![Docker args](screenshots/textual/Screenshot_docker_args.png)
+![Docker args](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_docker_args.png)
 
 Use it for normal `docker run` arguments such as:
 
@@ -87,7 +118,7 @@ See [Docker run pass-through args](Docker-Args).
 
 Extensions let you add tools on top of an existing agent image. Quick start:
 
-![Extensions](screenshots/textual/Screenshot_extensions.png)
+![Extensions](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_extensions.png)
 
 ```bash
 git clone https://github.com/aicage/aicage-custom-samples.git $HOME/.aicage-custom
@@ -102,51 +133,40 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 
 ## Common scenarios
 
-- The agent itself needs arguments:
-  - Run `aicage <agent> ...` with the agent arguments after the agent name, for example
-    `aicage codex resume <session-id>`.
-- Software or tools are missing inside the container:
-  - Add an [extension](Customization-Extensions) to install tools on top of the agent image.
-- The container needs extra environment variables, ports, or network settings:
-  - Set them in `Docker Args` in the setup screen.
-- The agent should be able to run Docker commands:
-  - Enable `Docker socket` in the setup screen.
-- The container needs access to more host files:
-  - Add shares in the setup screen, or use extension-provided shares.
-- Networking or proxy behavior needs special handling:
-  - See [Docker run pass-through args](Docker-Args) and [Host networking](Host-Networking).
+- First-use setup issues:
+  - See [Known hiccups](Known-Hiccups).
 - On Windows:
   - Set `git config --global core.autocrlf true` on the Windows host to avoid line-ending diffs.
+- Pass arguments to the agent:
+  - `aicage <agent> resume <session-id>`
+- Share additional host folders:
+  - Use `Shares` or extension-provided shares in the setup UI.
+- Use proxies:
+  - `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
+  - See [CLI options](CLI-Options).
+- Use host networking or custom networks:
+  - See [Host networking](Host-Networking).
 - On macOS with native Docker:
   - See [Known hiccups](Known-Hiccups) for the current support caveat.
-- Run into first-use setup issues:
-  - See [Known hiccups](Known-Hiccups).
 - Add custom tools, agents, or base images:
   - [Customization](Customization)
   - [Extensions](Customization-Extensions)
   - [Custom agents](Customization-Agents)
   - [Custom base images](Customization-Base-Images)
 
-## Built-in agents
+## Why cage agents?
 
-<!-- pyml disable line-length -->
-| CLI      | Agent              | Homepage                                                                           |
-|----------|--------------------|------------------------------------------------------------------------------------|
-| amp      | Amp CLI            | [https://ampcode.com/docs/cli](https://ampcode.com/docs/cli)                       |
-| auggie   | Auggie CLI         | [https://docs.augmentcode.com/cli](https://docs.augmentcode.com/cli)               |
-| claude   | Claude Code        | [https://claude.com/product/claude-code](https://claude.com/product/claude-code)   |
-| codex    | Codex CLI          | [https://developers.openai.com/codex/cli](https://developers.openai.com/codex/cli) |
-| copilot  | GitHub Copilot CLI | [https://github.com/features/copilot/cli](https://github.com/features/copilot/cli) |
-| droid    | Factory CLI        | [https://factory.ai/product/cli](https://factory.ai/product/cli)                   |
-| goose    | Goose CLI          | [https://goose-docs.ai](https://goose-docs.ai)                                     |
-| kiro-cli | Kiro CLI           | [https://kiro.dev/cli/](https://kiro.dev/cli/)                                     |
-| opencode | OpenCode           | [https://opencode.ai](https://opencode.ai)                                         |
-| qwen     | Qwen Code          | [https://qwenlm.github.io/qwen-code-docs](https://qwenlm.github.io/qwen-code-docs) |
-| vibe     | Mistral Vibe CLI   | [https://docs.mistral.ai/vibe/code/](https://docs.mistral.ai/vibe/code/)           |
-<!-- pyml enable line-length -->
+You should not have to choose between approving every small step and giving an agent access to your whole computer.
+
+Agent restrictions and approval prompts get in the way of real work. But turning them off gives the agent access to
+everything your user account can read or change, far beyond the project.
+
+`aicage` gives the agent a container with your project files and only the extra access you choose. The rest of your
+computer stays out of reach.
 
 ## More reading
 
+- [IDE setup (README)](https://github.com/aicage/aicage#use-aicage-in-your-ide)
 - [Customization](Customization)
 - [Docker run pass-through args](Docker-Args)
 - [Host networking](Host-Networking)
