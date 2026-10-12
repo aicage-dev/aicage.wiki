@@ -18,6 +18,8 @@ defaults without displaying a menu.
   or no menu.
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
+- `--extension <id>`: select an extension by its directory name. Repeatable; the supplied list replaces the
+  agent's saved extension selection.
 - Extensions can also define extra shares (host mounts).
 - `--config`: print the project config path and its contents.
 - `--config remove [<agent>]`: remove the whole project config file, or only one agent entry.
@@ -87,6 +89,18 @@ Share a host directory into the container (read-only):
 
 ```bash
 aicage --share /data:ro <agent>
+```
+
+Select an extension without opening the setup screen:
+
+```bash
+aicage --menu none --extension my-extension <agent>
+```
+
+Select multiple extensions:
+
+```bash
+aicage --extension my-extension --extension another-extension <agent>
 ```
 
 Show the project config path and contents:
