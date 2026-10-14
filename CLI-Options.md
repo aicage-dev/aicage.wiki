@@ -14,12 +14,12 @@ defaults without displaying a menu.
 ## Core options
 
 - `--dry-run`: print the composed `docker run` command without executing it.
-- `--menu ui|simple|none`: use the default setup screen, the classic line-based prompt menu,
-  or no menu.
+- `--menu ui|none`: use the default setup screen or no menu.
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
+- `--base <id>`: select the agent base image for this run.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
-- `--extension <id>`: select an extension by its directory name. Repeatable; the supplied list replaces the
-  agent's saved extension selection.
+- `--extension <id>`: select an extension by its directory name. Repeatable.
+- `--git [on|off]`: enable or disable Git support mounts. `--git` is the same as `--git on`.
 - Extensions can also define extra shares (host mounts).
 - `--config`: print the project config path and its contents.
 - `--config remove <agent>`: remove one saved agent entry.
@@ -28,10 +28,12 @@ defaults without displaying a menu.
 
 - `aicage <agent>` uses the default setup screen with a TTY and accepts defaults without a TTY.
 - `aicage --menu ui <agent>` always uses the default setup screen.
-- `aicage --menu simple <agent>` uses the older line-based prompt flow.
 - `aicage --menu none <agent>` skips menus and accepts defaults.
 
 In normal use, the default setup screen is the intended path.
+
+Options supplied with `--menu none`, including `--base`, `--extension`, `--git`, `--share`, and Docker arguments,
+apply to that run only. To save a project's setup, use the default setup screen and accept the overview.
 
 ## Config inspection and removal
 
@@ -41,6 +43,13 @@ Most users can review and change settings by rerunning `aicage <agent>` and usin
 
 - `aicage --config`: print the project config path and contents
 - `aicage --config remove <agent>`: remove one saved agent entry
+
+For automation, inspection, or recovery, these commands also work with global and directory-tree configuration:
+
+- `aicage --config global <agent>`: configure defaults for every project
+- `aicage --config tree <agent>`: configure defaults for the current directory tree
+- `aicage --config info global|tree`: inspect a shared-default scope
+- `aicage --config remove global|tree <agent>`: remove one shared-default agent entry
 
 ## Proxy env forwarding
 
@@ -64,12 +73,6 @@ Use the default setup screen:
 
 ```bash
 aicage <agent>
-```
-
-Use the classic line-based prompt menu:
-
-```bash
-aicage --menu simple <agent>
 ```
 
 Run without menus and accept defaults:
@@ -100,6 +103,12 @@ Select multiple extensions:
 
 ```bash
 aicage --extension my-extension --extension another-extension <agent>
+```
+
+Choose a base image or turn off Git support for one non-interactive run:
+
+```bash
+aicage --menu none --base fedora --git off <agent>
 ```
 
 Show the project config path and contents:

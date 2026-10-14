@@ -86,8 +86,7 @@ When you pass docker args, `aicage` uses them for the current run.
 
 - In the default setup screen, they appear in `Docker Args` and are saved if you accept the
   overview.
-- With `--menu simple`, `aicage` asks whether to persist them for this project and agent.
-- With `--menu none`, defaults are accepted automatically, so passed docker args are persisted.
+- With `--menu none`, they are not saved.
 
 To change or remove persisted args later, run `aicage <agent>` and edit `Docker Args` in the setup
 screen.

@@ -31,8 +31,5 @@ example `/mnt/c/...`).
 - On first run, `aicage <agent>` opens the default setup screen.
 - The UI lets you review and change the saved config for that agent in the current project before
   starting.
-- Your per-project config lives at `~/.aicage/projects/<sha256>.yaml`.
-- `aicage --config` shows the active project config and its location.
-- `aicage --menu simple` keeps the classic line-based prompt flow available.
-- `aicage --menu none` skips menus and uses defaults.
+- `aicage --menu none` skips menus and applies supplied options to that run only.
 

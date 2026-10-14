@@ -17,7 +17,8 @@ Running agents in containers gives a hard boundary – with `aicage` the experie
 - Pre-built and tested images
 - Automatic updates for agents and images
 
-[^windows-paths]: On Windows, run `aicage` from WSL for matching paths and user. Native Windows paths are mounted under `/mnt/<drive>` and the container runs as `root`.
+[^windows-paths]: On Windows, run `aicage` from WSL for matching paths and user. Native Windows paths are mounted under
+`/mnt/<drive>` and the container runs as `root`.
 
 See [Why cage agents?](#why-cage-agents) for the full rationale.
 
@@ -25,7 +26,8 @@ See [Why cage agents?](#why-cage-agents) for the full rationale.
 
 Use one of these builtin CLI agents or [add your own](Customization).
 
-<!-- pyml disable line-length -->
+<!-- pyml disable line-length,no-inline-html -->
+<!-- markdownlint-disable line-length -->
 <table>
   <tr>
     <td><img src="https://raw.githubusercontent.com/aicage/aicage/main/assets/agent-logos/amp.svg" alt="" height="20" style="vertical-align: middle;"> <a href="https://ampcode.com/docs/cli">Amp CLI</a> · <code>amp</code></td>
@@ -48,7 +50,8 @@ Use one of these builtin CLI agents or [add your own](Customization).
     <td></td>
   </tr>
 </table>
-<!-- pyml enable line-length -->
+<!-- markdownlint-enable line-length -->
+<!-- pyml enable line-length,no-inline-html -->
 
 ## Quick start
 
@@ -80,15 +83,13 @@ project configuration.
 
 After `aicage <agent>` starts, you will see this setup overview:
 
-![Overview screen](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_overview.png)
+![Overview screen](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_overview.svg)
 
-The overview brings the most common choices together in one place:
-
-- `Agent`: the built-in or custom agent you want to run.
+- `Configuration Scope`: use `Global` or `Directory tree` to reuse settings.
 - `Bind Mounts`: extra host files and directories the container should be able to access.
-- `Base`: the base image used for the agent image. The suggested default is best for most users.
 - `Extensions`: optional local additions that install tools or request extra host shares.
 - `Docker Args`: extra `docker run` arguments such as `-e`, `-p`, or `--network`.
+- `Base`: the base image used for the agent image. The suggested default is best for most users.
 - `Docker socket`: lets the agent use Docker on the host when you explicitly enable it.
 - `OK`: saves the current project config for that agent and starts the container.
 
