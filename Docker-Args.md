@@ -8,7 +8,7 @@ extra env vars, port publishing, or attaching to a specific Docker network.
 Open `Docker Args` in the setup screen when the container needs runtime flags that `aicage` itself
 does not model directly.
 
-![Docker args](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_docker_args.png)
+![Docker args](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_docker_args.svg)
 
 Typical examples:
 

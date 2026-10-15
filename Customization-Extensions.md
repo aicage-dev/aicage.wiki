@@ -10,7 +10,7 @@ Extensions are the normal answer when software or tools are missing inside the c
 After you add an extension under `~/.aicage-custom/extensions/`, rerun `aicage <agent>` and select
 it in the `Extensions` view.
 
-![Extensions](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_extensions.png)
+![Extensions](https://raw.githubusercontent.com/aicage/aicage/main/assets/screenshots/textual/Screenshot_extensions.svg)
 
 The setup screen lists the extensions it finds locally and saves your selection in the project
 config when you accept the overview.
