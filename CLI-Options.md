@@ -22,7 +22,7 @@ defaults without displaying a menu.
   agent's saved extension selection.
 - Extensions can also define extra shares (host mounts).
 - `--config`: print the project config path and its contents.
-- `--config remove [<agent>]`: remove the whole project config file, or only one agent entry.
+- `--config remove <agent>`: remove one saved agent entry.
 
 ## Menu modes
 
@@ -40,8 +40,7 @@ Most users can review and change settings by rerunning `aicage <agent>` and usin
 `--config` and `--config remove` are mainly useful for inspection, recovery, or automation:
 
 - `aicage --config`: print the project config path and contents
-- `aicage --config remove`: remove the whole saved project config
-- `aicage --config remove <agent>`: remove only one saved agent entry
+- `aicage --config remove <agent>`: remove one saved agent entry
 
 ## Proxy env forwarding
 

@@ -36,5 +36,3 @@ example `/mnt/c/...`).
 - `aicage --menu simple` keeps the classic line-based prompt flow available.
 - `aicage --menu none` skips menus and uses defaults.
 
-Use `aicage --config remove` only when you want to reset saved config entirely. To reset only one
-agent entry, use `aicage --config remove <agent>`.
