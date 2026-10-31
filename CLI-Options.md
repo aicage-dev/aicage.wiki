@@ -16,6 +16,7 @@ defaults without displaying a menu.
 - `--dry-run`: print the composed `docker run` command without executing it.
 - `--menu ui|none`: use the default setup screen or no menu.
 - `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
+- `--acp-wsl`: translate ACP paths between a Windows IDE and an agent in a WSL container.
 - `--base <id>`: select the agent base image for this run.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
 - `--extension <id>`: select an extension by its directory name. Repeatable.
