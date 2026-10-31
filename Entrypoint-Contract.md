@@ -15,16 +15,17 @@ them for you. This page is mainly useful when you:
 The entrypoint reacts to these environment variables:
 
 <!-- pyml disable line-length -->
-| Variable                | Meaning                                                                                                                                                |
-|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `AICAGE_UID`            | Runtime user id inside the container.                                                                                                                  |
-| `AICAGE_GID`            | Runtime group id inside the container.                                                                                                                 |
-| `AICAGE_HOST_USER`      | Runtime user name inside the container.                                                                                                                |
-| `AICAGE_HOME`           | Runtime home directory inside the container.                                                                                                           |
-| `AICAGE_MOUNT_HOME`     | Host-home mount anchor when mounted home content lives somewhere other than the active `HOME`. Mainly relevant for Windows and root-compatible setups. |
-| `AICAGE_WORKSPACE`      | Working directory the container starts in.                                                                                                             |
-| `AICAGE_ENTRYPOINT_CMD` | Final command the entrypoint executes.                                                                                                                 |
-| `TZ`                    | Optional timezone to apply inside the container.                                                                                                       |
+| Variable                | Meaning                                                                                                                                                    |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `AICAGE_UID`            | Runtime user id inside the container.                                                                                                                      |
+| `AICAGE_GID`            | Runtime group id inside the container.                                                                                                                     |
+| `AICAGE_HOST_USER`      | Runtime user name inside the container.                                                                                                                    |
+| `AICAGE_HOME`           | Runtime home directory inside the container.                                                                                                               |
+| `AICAGE_MOUNT_HOME`     | Host-home mount anchor when mounted home content lives somewhere other than the active `HOME`. Mainly relevant for Windows and root-compatible setups.     |
+| `AICAGE_WORKSPACE`      | Working directory the container starts in.                                                                                                                 |
+| `AICAGE_ENTRYPOINT_CMD` | Final command the entrypoint executes.                                                                                                                     |
+| `AICAGE_ACP_WSL`        | Enables Windows ↔ WSL path translation for an ACP agent in a Linux container in WSL. See the [acp-wsl](https://github.com/aicage/acp-wsl#acp-wsl) project. |
+| `TZ`                    | Optional timezone to apply inside the container.                                                                                                           |
 <!-- pyml enable line-length -->
 
 ## Normal behavior
