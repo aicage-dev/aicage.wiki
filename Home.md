@@ -163,6 +163,8 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
   - `aicage <agent> resume <session-id>`
 - Share additional host folders:
   - Use `Shares` or extension-provided shares in the setup UI.
+- Use SSH or GnuPG credentials in the coding agent:
+  - Select `SSH keys` or `GnuPG keys` in `Bind Mounts`. See [SSH and GnuPG](SSH-and-GnuPG).
 - Use proxies:
   - `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
   - See [CLI options](CLI-Options).
@@ -192,6 +194,7 @@ computer stays out of reach.
 - [Customization](Customization)
 - [Docker run pass-through args](Docker-Args)
 - [Host networking](Host-Networking)
+- [SSH and GnuPG](SSH-and-GnuPG)
 - [Update behavior](Updates)
 - [Known hiccups](Known-Hiccups)
 - [Security and trust](Security-and-Trust)

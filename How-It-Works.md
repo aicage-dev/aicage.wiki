@@ -10,7 +10,9 @@ Typical mounts:
 - Your project directory.
 - Agent config files or directories (for example `~/.claude`, `~/.config/github-copilot`, etc.).
 - Optional mounts:
-  - Git support mounts (git config, GnuPG and SSH keys for signing commits).
+  - Git support: Git configuration and repository access.
+  - Credentials: SSH and GnuPG socket access. Private keys are not mounted into the agent container; see
+    [SSH and GnuPG](SSH-and-GnuPG).
   - Extension-defined shares (host mounts).
   - Docker socket (only when you pass `--docker`).
 
@@ -32,4 +34,3 @@ example `/mnt/c/...`).
 - The UI lets you review and change the saved config for that agent in the current project before
   starting.
 - `aicage --menu none` skips menus and applies supplied options to that run only.
-

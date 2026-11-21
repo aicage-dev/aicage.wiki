@@ -1,8 +1,9 @@
 # Security and trust
 
-This page explains four things:
+This page explains five things:
 
 - what `aicage` sends over the network and why
+- how SSH and GnuPG identities stay private
 - what `aicage` verifies before using images
 - what CI verifies before release
 - how much is covered by tests
@@ -31,6 +32,13 @@ This page explains four things:
 Agents run with their own network behavior and can use mounted credentials.
 For built-in agents that are built locally and for custom local agents, `aicage` runs the agent `version.sh` check.
 Those checks can call registries or HTTP APIs, depending on the script.
+
+## Credential forwarding
+
+When you select `SSH keys` or `GnuPG keys` in `Bind Mounts`, the container can use the selected identity to
+authenticate or sign. It does not receive the identity's private-key files, so it cannot read or export them.
+
+See [SSH and GnuPG](SSH-and-GnuPG) for setup and protected-key recovery.
 
 ## Image trust
 

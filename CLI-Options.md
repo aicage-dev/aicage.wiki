@@ -21,6 +21,8 @@ defaults without displaying a menu.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
 - `--extension <id>`: select an extension by its directory name. Repeatable.
 - `--git [on|off]`: enable or disable Git support mounts. `--git` is the same as `--git on`.
+- `--ssh [on|off]`: enable or disable SSH credential forwarding. `--ssh` is the same as `--ssh on`.
+- `--gpg [on|off]`: enable or disable GnuPG credential forwarding. `--gpg` is the same as `--gpg on`.
 - Extensions can also define extra shares (host mounts).
 - `--config`: print the project config path and its contents.
 - `--config remove <agent>`: remove one saved agent entry.
@@ -33,7 +35,7 @@ defaults without displaying a menu.
 
 In normal use, the default setup screen is the intended path.
 
-Options supplied with `--menu none`, including `--base`, `--extension`, `--git`, `--share`, and Docker arguments,
+Options supplied with `--menu none`, including `--base`, `--extension`, `--git`, `--ssh`, `--gpg`, `--share`, and Docker arguments,
 apply to that run only. To save a project's setup, use the default setup screen and accept the overview.
 
 ## Config inspection and removal
@@ -106,10 +108,10 @@ Select multiple extensions:
 aicage --extension my-extension --extension another-extension <agent>
 ```
 
-Choose a base image or turn off Git support for one non-interactive run:
+Choose a base image, turn off Git support and SSH forwarding for one non-interactive run:
 
 ```bash
-aicage --menu none --base fedora --git off <agent>
+aicage --menu none --base fedora --git off --ssh off <agent>
 ```
 
 Show the project config path and contents:

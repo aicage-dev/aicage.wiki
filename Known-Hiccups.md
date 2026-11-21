@@ -22,6 +22,14 @@ GOOSE_DISABLE_KEYRING=1 goose configure
 
 If Goose was configured without this, the key is in the host keyring and `aicage` cannot use it.
 
+## Protected SSH or GnuPG key is unavailable
+
+When aicage starts without an interactive terminal—such as from an IDE plugin—it cannot prompt to unlock a protected
+SSH or GnuPG key. It may start without that identity; so operations that need it will fail.
+
+Run `aicage <agent>` from an interactive terminal and complete the passphrase prompt, then retry. See
+[SSH and GnuPG](SSH-and-GnuPG) for setup details.
+
 ## Claude first run with empty `~/.claude.json`
 
 If no Claude config exists on the host yet, `~/.claude.json` may be created as an empty file on first run. Claude

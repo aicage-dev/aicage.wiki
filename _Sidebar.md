@@ -6,6 +6,7 @@
 - [Images and layers](Images)
 - [Base image tooling](Base-Image-Tooling)
 - [Host networking](Host-Networking)
+- [SSH and GnuPG](SSH-and-GnuPG)
 - [Customization](Customization)
   - [Extensions](Customization-Extensions)
   - [Custom agents](Customization-Agents)
