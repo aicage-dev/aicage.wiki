@@ -168,7 +168,7 @@ If you want the agent to run Docker commands, enable `Docker socket` in the setu
 - Use proxies:
   - `aicage` forwards `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
   - See [CLI options](CLI-Options).
-- Use host networking or custom networks:
+- Use host networking, proxy or custom networks:
   - See [Host networking](Host-Networking).
 - On macOS with native Docker:
   - See [Known hiccups](Known-Hiccups) for the current support caveat.

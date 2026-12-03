@@ -1,29 +1,20 @@
 # Host networking
 
-`aicage` does not provide a dedicated host-network flag. Networking behavior is host-OS specific, and Docker already
-supports it via runtime flags.
+Use Docker run arguments like `--network` and `-p` to control networking, see
+[Docker run pass-through arguments](Docker-Args.md#docker-run-pass-through-arguments).
 
-Use Docker run pass-through args to control networking:
+## Proxy env forwarding
 
-```bash
-aicage --network host -- <agent>
-```
+When set on the host, `aicage` forwards these proxy environment variables to local image builds and runtime:
+`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
 
-## Notes
+## Examples
+
+- Publish port: `-p 3000:3000`
+- Use a named Docker network: `--network my-net`
+- Use host network: `--network host`
+
+### Notes
 
 - `--network host` behavior depends on your Docker environment and OS.
 - If host networking is not available or not desired, use bridge networking with explicit ports.
-
-Example with published port:
-
-```bash
-aicage -p 3000:3000 -- <agent>
-```
-
-Example with a named Docker network:
-
-```bash
-aicage --network my-net -- <agent>
-```
-
-For Docker arg syntax, see [Docker run pass-through args](Docker-Args).

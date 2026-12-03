@@ -1,4 +1,4 @@
-# Docker run pass-through args
+# Docker run pass-through arguments
 
 `aicage` lets you pass extra `docker run` options straight to Docker. This is useful for things like
 extra env vars, port publishing, or attaching to a specific Docker network.
@@ -19,74 +19,36 @@ Typical examples:
 The values entered there are saved with the rest of the project config when you accept the
 overview.
 
+## Examples of Docker run pass-through arguments
+
+See the [docker container run](https://docs.docker.com/reference/cli/docker/container/run/) documentation for all options.
+
+<!-- pyml disable line-length,no-inline-html -->
+<!-- markdownlint-disable line-length -->
+| Option                                                                                        | Example                        |
+|-----------------------------------------------------------------------------------------------|--------------------------------|
+| [Set environment variable](https://docs.docker.com/reference/cli/docker/container/run/#env)   | `--env MYVAR=foo`              |
+| [Publish or expose port](https://docs.docker.com/reference/cli/docker/container/run/#publish) | `-p 3000:3000`                 |
+| [Connect to a network](https://docs.docker.com/reference/cli/docker/container/run/#network)   | `--network my-net`             |
+| Use host network                                                                              | `--network host`               |
+| [Mount Docker volume](https://docs.docker.com/reference/cli/docker/container/run/#volume)     | `-v my_vol:/path/in/container` |
+| Mount host path     | Use [Aicage bind mounts](Home.md#bind-mounts) |
+<!-- markdownlint-enable line-length -->
+<!-- pyml enable line-length,no-inline-html -->
+
+Prefer Aicage bind-mounts over raw Docker mount args (`-v`/`--mount`) for host path sharing. Aicage bind-mounts are
+more convenient and Aicage can apply its host/container path handling consistently.
+
 ## CLI syntax
 
-Any arguments between `aicage` and the agent are treated as Docker args. You must separate them
-from the agent with `--`.
+Fon non-interactive scripted runs arguments to `docker run` can be passed as CLI arguments to Aicage. These CLI
+arguments are per run and not saved.
+
+See [Docker run arguments as CLI arguments to Aicage](CLI-Options.md#docker-run-arguments-as-cli-arguments-to-aicage)
+for details.
+
+Example (`--menu none` forces non-interactive behavior):
 
 ```bash
-aicage [aicage options] <docker-args> -- <agent> [<agent-args>]
+aicage --menu none -e FOO=bar -- <agent>
 ```
-
-`aicage` does not validate these args; they are forwarded verbatim to `docker run`.
-
-## Proxy env vars
-
-`aicage` automatically forwards these host proxy env vars to local image builds and runtime when they are set:
-`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
-
-## CLI examples
-
-Set an environment variable inside the container (replace `<agent>` with your agent):
-
-```bash
-aicage -e FOO=bar -- <agent>
-```
-
-Publish a port:
-
-```bash
-aicage -p 3000:3000 -- <agent>
-```
-
-Attach to a network:
-
-```bash
-aicage --network my-net -- <agent>
-```
-
-Use host network mode (when supported by your Docker environment, see also [Host networking](Host-Networking):
-
-```bash
-aicage --network host -- <agent>
-```
-
-Mount an existing directory or file (in addition to your project directory):
-
-```bash
-aicage --share ~/.cache <agent>
-```
-
-Prefer `--share` over raw Docker mount args (`-v`/`--mount`) for host path sharing. `--share` is
-more convenient and lets `aicage` apply its host/container path handling consistently.
-
-Extensions can also define extra shares (host mounts).
-
-Use raw Docker mount args only when you need mount options that `--share` does not support.
-
-Raw Docker mount example:
-
-```bash
-aicage -v pgdata:/var/lib/postgresql/data -- <agent>
-```
-
-## Persistence
-
-When you pass docker args, `aicage` uses them for the current run.
-
-- In the default setup screen, they appear in `Docker Args` and are saved if you accept the
-  overview.
-- With `--menu none`, they are not saved.
-
-To change or remove persisted args later, run `aicage <agent>` and edit `Docker Args` in the setup
-screen.

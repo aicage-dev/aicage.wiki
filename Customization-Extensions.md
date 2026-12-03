@@ -15,8 +15,8 @@ it in the `Extensions` view.
 The setup screen lists the extensions it finds locally and saves your selection in the project
 config when you accept the overview.
 
-For a one-off non-interactive run, use `--extension <id>` (repeat it to select more than one). These selections are
-not saved when `--menu none` is used:
+For non-interactive run from IDE plugins or scripts, use `--extension <id>` (repeat it to select more than one). These
+selections are not saved, see [Non-interactive run options](CLI-Options.md#non-interactive-run-options):
 
 ```bash
 aicage --menu none --extension my-extension <agent>
