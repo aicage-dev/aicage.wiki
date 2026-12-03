@@ -15,7 +15,7 @@ defaults without displaying a menu.
 
 - `--dry-run`: print the composed `docker run` command without executing it.
 - `--menu ui|none`: use the default setup screen or no menu.
-- `--docker`: mount `/run/docker.sock` into the container to enable Docker-in-Docker workflows.
+- `--docker [on|off]`: enable or disable Docker socket access for a no-menu run. `--docker` means `--docker on`.
 - `--acp-wsl`: translate ACP paths between a Windows IDE and an agent in a WSL container.
 - `--base <id>`: select the agent base image for this run.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
@@ -35,8 +35,9 @@ defaults without displaying a menu.
 
 In normal use, the default setup screen is the intended path.
 
-Options supplied with `--menu none`, including `--base`, `--extension`, `--git`, `--ssh`, `--gpg`, `--share`, and Docker arguments,
-apply to that run only. To save a project's setup, use the default setup screen and accept the overview.
+Options supplied with `--menu none`, including `--base`, `--extension`, `--git`, `--ssh`, `--gpg`, `--share`,
+`--docker`, and Docker arguments, apply to that run only. To save a project's setup, use the default setup screen and
+accept the overview.
 
 ## Config inspection and removal
 
@@ -53,6 +54,15 @@ For automation, inspection, or recovery, these commands also work with global an
 - `aicage --config tree <agent>`: configure defaults for the current directory tree
 - `aicage --config info global|tree`: inspect a shared-default scope
 - `aicage --config remove global|tree <agent>`: remove one shared-default agent entry
+
+<!-- TODO this is borderline to long and wordy. on the other hand the only place updating global/tree config
+in non-interactive runs is documented but sadly also only how-to for --docker and not all the other CLI args. The
+additional on/off explanation seems like a repetition for total dumb users and bloat for all others -->
+<!-- suggestion by codex below commented out -->
+<!--
+Use `--menu none --docker on|off --config global|tree -- <agent>` to update Docker socket access in a shared-default
+scope. `on` stores the enabled setting; `off` removes the local setting.
+-->
 
 ## Proxy env forwarding
 
@@ -87,7 +97,13 @@ aicage --menu none <agent>
 Mount the Docker socket for Docker-in-Docker:
 
 ```bash
-aicage --docker <agent>
+aicage --menu none --docker <agent>
+```
+
+Temporarily disable Docker socket access, including an inherited setting:
+
+```bash
+aicage --menu none --docker off <agent>
 ```
 
 Share a host directory into the container (read-only):

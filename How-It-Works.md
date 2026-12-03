@@ -14,7 +14,7 @@ Typical mounts:
   - Credentials: SSH and GnuPG socket access. Private keys are not mounted into the agent container; see
     [SSH and GnuPG](SSH-and-GnuPG).
   - Extension-defined shares (host mounts).
-  - Docker socket (only when you pass `--docker`).
+  - Docker socket (when enabled).
 
 The agent starts in your project directory. On Windows, the path is the WSL-style path (for
 example `/mnt/c/...`).
