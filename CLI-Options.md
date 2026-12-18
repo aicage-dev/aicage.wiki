@@ -32,6 +32,7 @@ These options apply only to the current, non-interactive run and are not saved.
 - `--extension <id>`: select an extension by its directory name. Repeatable.
 - `--git [on|off]`: enable or disable Git support mounts. `--git` is the same as `--git on`.
 - `--gpg [on|off]`: enable or disable GnuPG credential forwarding. `--gpg` is the same as `--gpg on`.
+- `--project <path>`: select the project directory. Alternatively, set the `AICAGE_PROJECT` environment variable.
 - `--share <path>`: mount a host path into the container. Repeatable; append `:ro` for read-only.
 - `--ssh [on|off]`: enable or disable SSH credential forwarding. `--ssh` is the same as `--ssh on`.
 
